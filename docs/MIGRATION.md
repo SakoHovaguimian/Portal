@@ -2,7 +2,7 @@
 
 The October 2026 migration adopts the JobLens-style runtime architecture while preserving Portal’s product surfaces and design system.
 
-| Previous                                          | Current                                                          |
+| Previous                                          | October 2026 Migration Result                                    |
 | ------------------------------------------------- | ---------------------------------------------------------------- |
 | pnpm workspaces and Turborepo                     | One root npm package and lockfile                                |
 | Next 15 / React 19 range                          | Next 16.2.10 / React 19.2.4 pinned                               |
@@ -25,7 +25,7 @@ The October 2026 migration adopts the JobLens-style runtime architecture while p
 - Profile email is read-only until a dedicated Firebase identity-change flow is implemented.
 - The generic Portal chat/ticket/device contracts must be implemented or adapted on a real backend. No backend repository was changed by this migration.
 
-After pulling, run `npm ci`, recreate `.env.local` from the sample, set live values when needed, and restart from the repository root. Existing ignored workspace caches may be deleted locally when no longer needed; they are not part of the application or committed source.
+After pulling, run `npm ci` and restart from the repository root. On an existing deployment, compare the sample with the configured environment and preserve the session secret and database path. New projects can use the [initializer](PROJECT_INITIALIZER.md).
 
 ## LeafLaunch UI foundation — October 12, 2026
 

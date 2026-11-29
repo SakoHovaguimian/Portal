@@ -10,7 +10,6 @@ import {
 } from 'firebase/messaging';
 
 import type { ApiClientInterface } from '@/services/api/apiClientInterface';
-import { strings } from '@/strings';
 
 import type { MessagingConfig } from './models/messagingConfig';
 import type { NotificationDisableOptions } from './models/notificationDisableOptions';
@@ -41,7 +40,7 @@ export class WebNotificationService {
 
     return (
       window.isSecureContext &&
-      strings.ui.webNotificationService.notification in window &&
+      typeof window.Notification !== 'undefined' &&
       'serviceWorker' in navigator &&
       (await isSupported())
     );
@@ -128,14 +127,10 @@ export class WebNotificationService {
     // Revoke the FCM token even if the API is temporarily unavailable.
     try {
 
-      if (token) {
-
-        await this.api.request('/devices/', {
-          method: 'DELETE',
-          body: { device_token: token },
-        });
-
-      }
+      await this.api.request('/devices/', {
+        method: 'DELETE',
+        body: { device_token: token },
+      });
 
     } finally {
 

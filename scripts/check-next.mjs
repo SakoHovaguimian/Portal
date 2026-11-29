@@ -5,8 +5,11 @@ import { createTSPlugin } from 'next/dist/server/typescript/index.js';
 // tsc does not load editor plugins. Run Next's installed plugin as well so
 // client-boundary and route diagnostics cannot pass the command-line checks.
 const root = process.cwd();
+const sourceDirectory = `${path.join(root, 'src')}${path.sep}`;
 const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
 const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
+// TypeScript can return forward slashes even when the native separator is a backslash.
+const sourceFiles = parsed.fileNames.filter((file) => path.resolve(file).startsWith(sourceDirectory));
 const host = {
   ...ts.sys,
   getScriptFileNames: () => parsed.fileNames,
@@ -40,9 +43,7 @@ try {
   const diagnostics = [
     ...(config.error ? [config.error] : []),
     ...parsed.errors,
-    ...parsed.fileNames
-      .filter((file) => file.startsWith(`${path.join(root, 'src')}${path.sep}`))
-      .flatMap((file) => plugin.getSemanticDiagnostics(file)),
+    ...sourceFiles.flatMap((file) => plugin.getSemanticDiagnostics(file)),
   ].filter(
     (diagnostic) =>
       diagnostic.category === ts.DiagnosticCategory.Error ||

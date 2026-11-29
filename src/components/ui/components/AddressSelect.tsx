@@ -3,7 +3,6 @@
 import { strings } from '@/strings';
 
 import { addressCountries } from '../data/addressCountries';
-import { addressRegions } from '../lib/addressChoices';
 import type { AddressSelectProps } from '../models/addressSelectProps';
 import { Select } from './Select';
 
@@ -16,8 +15,9 @@ export function AddressSelect({
 
   const copy = strings.address;
   const emptyCode = '';
-  const choices =
-    kind === 'country' ? addressCountries : addressRegions(country);
+  const choices = kind === 'country'
+    ? addressCountries
+    : addressCountries.find((item) => item.code === country)?.regions ?? [];
   // Existing names/codes remain selectable without rewriting saved addresses.
   const saved = String(value ?? '');
   const matched = choices.find(

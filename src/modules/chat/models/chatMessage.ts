@@ -1,11 +1,11 @@
 import { z } from 'zod';
 
 export const ChatMessageSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   userId: z.string(),
   author: z.string(),
   message: z.string(),
-  createdAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
 });
 
 export type ChatMessage = z.infer<typeof ChatMessageSchema>;

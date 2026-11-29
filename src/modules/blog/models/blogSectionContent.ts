@@ -8,7 +8,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogSectionContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('section'),
     metaData: z
       .object({
@@ -47,6 +47,6 @@ export const BlogReadableSectionContentSchema = BlogSectionContentSchema.extend(
         body: z.string(),
         format: BlogContentTextFormatSchema.optional(),
       })
-      .passthrough(),
+      .loose(),
   },
-).passthrough();
+).loose();

@@ -1,6 +1,8 @@
-import { getRuntimeConfig } from '@/config/environment';
+import { SDK_VERSION } from 'firebase/app';
+
 import { getProjectRouting } from '@/config/getProjectRouting';
 import { isProjectRedirectAllowed } from '@/config/projectRoutes';
+import { getEffectiveRuntime } from '@/services/demo/demoRuntime';
 
 export const dynamic = 'force-dynamic';
 
@@ -8,9 +10,9 @@ export const dynamic = 'force-dynamic';
 // MARK: - GET MESSAGING SERVICE WORKER
 // **************************************
 
-export function GET() {
+export async function GET() {
 
-  const config = getRuntimeConfig();
+  const config = await getEffectiveRuntime();
   if (!config.messaging || config.demoMode) {
 
     return new Response('', {
@@ -41,8 +43,8 @@ self.addEventListener('notificationclick', (event) => {
   }));
 
 });
-importScripts('https://www.gstatic.com/firebasejs/12.16.0/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/12.16.0/firebase-messaging-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/${SDK_VERSION}/firebase-app-compat.js');
+importScripts('https://www.gstatic.com/firebasejs/${SDK_VERSION}/firebase-messaging-compat.js');
 firebase.initializeApp(${JSON.stringify(config.messaging.firebase)});
 firebase.messaging().onBackgroundMessage((payload) => {
 

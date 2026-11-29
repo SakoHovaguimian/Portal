@@ -6,7 +6,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogCalloutContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('callout'),
     metaData: z
       .object({
@@ -29,6 +29,6 @@ export type BlogCalloutContent = z.infer<typeof BlogCalloutContentSchema>;
 
 export const BlogReadableCalloutContentSchema = BlogCalloutContentSchema.extend(
   {
-    metaData: z.object({ title: z.string(), text: z.string() }).passthrough(),
+    metaData: z.object({ title: z.string(), text: z.string() }).loose(),
   },
-).passthrough();
+).loose();

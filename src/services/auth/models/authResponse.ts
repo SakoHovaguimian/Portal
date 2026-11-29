@@ -5,5 +5,5 @@ export const AuthResponseSchema = z.object({
   refreshToken: z.string(),
   expiresIn: z.coerce.number(),
   localId: z.string(),
-  email: z.string().email(),
+  email: z.email(),
 });

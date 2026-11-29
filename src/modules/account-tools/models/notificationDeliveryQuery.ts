@@ -6,10 +6,10 @@ import { AccountToolsPagingSchema } from './accountToolsPaging';
 import { DeliveryStatusSchema } from './deliveryStatus';
 
 export const NotificationDeliveryQuerySchema = AccountToolsPagingSchema.extend({
-  notificationId: z.string().uuid().optional(),
+  notificationId: z.uuid().optional(),
   status: DeliveryStatusSchema.optional(),
-  createdAfter: z.string().datetime({ offset: true }).optional(),
-  createdBefore: z.string().datetime({ offset: true }).optional(),
+  createdAfter: z.iso.datetime({ offset: true }).optional(),
+  createdBefore: z.iso.datetime({ offset: true }).optional(),
 })
   .strict()
   .refine(

@@ -17,7 +17,7 @@ function digest(value) {
   return createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
 }
 
-export async function createPlan(root, settings, force) {
+export async function createPlan(root, settings) {
 
   const snapshots = new Map();
   for (const path of ['package.json', '.env.example', configurationPath, stringsPath]) {
@@ -86,7 +86,7 @@ export async function createPlan(root, settings, force) {
     if (metadata && ![configurationPath, stringsPath, 'package.json', 'package-lock.json'].includes(file.path)) { conflict = true; }
 
   }
-  return { files, snapshots, conflict, force, configuration };
+  return { files, snapshots, conflict, templateVersion: packageData.version };
 
 }
 

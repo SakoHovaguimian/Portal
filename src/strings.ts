@@ -1018,11 +1018,6 @@ export const strings = {
       created: 'Created',
       updated: 'Updated',
       loadingFeatureRequest: 'Loading Feature Request...',
-      featureRequestUnavailable: 'Feature Request Unavailable',
-      weCouldNotLoadThisRequestHint: 'We could not load this request.',
-      missingFeatureRequest: 'Missing Feature Request',
-      thisFeatureRequestCouldNotBeFoundHint:
-        'This feature request could not be found.',
       featureRequestDetail: 'Feature Request Detail',
       requestUpdated: 'Request Updated',
       message: 'Message',
@@ -1380,9 +1375,6 @@ export const strings = {
     },
     errorHandling: {
       unexpectedNonErrorThrown: 'Unexpected Non-Error Thrown',
-    },
-    webNotificationService: {
-      notification: 'Notification',
     },
 
     // Demo API And Fixtures

@@ -3,10 +3,10 @@ import { z } from 'zod';
 import { DeliveryStatusSchema } from '../../models/deliveryStatus';
 
 export const NotificationAttemptTransportSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   attempt_number: z.number().int().positive(),
-  started_at: z.string().datetime({ offset: true }),
-  finished_at: z.string().datetime({ offset: true }).nullable(),
+  started_at: z.iso.datetime({ offset: true }),
+  finished_at: z.iso.datetime({ offset: true }).nullable(),
   outcome: DeliveryStatusSchema,
   retryable: z.boolean().nullable(),
   error: z.string().nullable(),

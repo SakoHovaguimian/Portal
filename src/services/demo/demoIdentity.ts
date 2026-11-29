@@ -4,7 +4,6 @@ import type { UserRole } from '@/models/userRole';
 import type { ServerSession } from '@/services/session/models/serverSession';
 import { portalDemoStrings as copy } from '@/strings';
 
-import { restartDemoOnboarding } from '@/modules/onboarding/demo/onboardingState';
 import { DemoFirebaseAuthService } from './demoFirebaseAuthService';
 import { demoPresetIds } from './demoPresets';
 import { resetDemoAccountState } from './demoResetRegistry';
@@ -24,12 +23,7 @@ export async function createDemoIdentitySession(
     (user) => user.id === demoPresetIds[key] && !user.disabled && !user.deleted,
   );
   if (!user) { throw new AuthError(copy.accountUnavailableHint, 409); }
-  if (key === 'onboarding') {
-
-    resetDemoAccountState(user.id);
-    restartDemoOnboarding(user.id);
-
-  }
+  if (key === 'onboarding') { resetDemoAccountState(user.id); }
   const auth = await new DemoFirebaseAuthService().signIn(
     user.email,
     copy.seedPasswordData,

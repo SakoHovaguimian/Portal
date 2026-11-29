@@ -20,10 +20,10 @@ export class DashboardService {
   // MARK: - GET OVERVIEW
   // **************************************
 
-  async getOverview() {
+  async getOverview(signal?: AbortSignal) {
 
     return mapDashboardOverviewTransportToDomain(
-      await this.api.request<DashboardOverviewTransport>('/dashboard/overview'),
+      await this.api.request<DashboardOverviewTransport>('/dashboard/overview', { signal }),
     );
 
   }
@@ -32,11 +32,12 @@ export class DashboardService {
   // MARK: - LIST MODELS
   // **************************************
 
-  async listModels() {
+  async listModels(signal?: AbortSignal) {
 
     const modelSummaries = (
       await this.api.request<{ models: DashboardModelSummaryTransport[] }>(
         '/dashboard/models',
+        { signal },
       )
     ).models.map(mapDashboardModelSummaryTransportToDomain);
 
@@ -48,11 +49,12 @@ export class DashboardService {
   // MARK: - GET MODEL DETAIL
   // **************************************
 
-  async getModelDetail(model: string) {
+  async getModelDetail(model: string, signal?: AbortSignal) {
 
     return mapDashboardModelMetaTransportToDomain(
       await this.api.request<DashboardModelMetaTransport>(
         `/dashboard/models/${encodeURIComponent(model)}`,
+        { signal },
       ),
     );
 
@@ -62,7 +64,7 @@ export class DashboardService {
   // MARK: - LIST RECORDS
   // **************************************
 
-  async listRecords(query: DashboardRecordsQuery) {
+  async listRecords(query: DashboardRecordsQuery, signal?: AbortSignal) {
 
     const params = new URLSearchParams({
       model: query.model,
@@ -73,6 +75,7 @@ export class DashboardService {
 
     return this.api.request<PaginatedResult<DashboardRecord>>(
       `/dashboard/records?${params}`,
+      { signal },
     );
 
   }

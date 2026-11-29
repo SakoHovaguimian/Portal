@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const ChatPersonSchema = z.object({
   id: z.string(),
   name: z.string(),
-  email: z.string().email(),
+  email: z.email(),
   team: z.string(),
 });
 

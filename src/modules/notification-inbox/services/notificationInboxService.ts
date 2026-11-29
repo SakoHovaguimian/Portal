@@ -77,7 +77,7 @@ export class NotificationInboxService {
 
     return NotificationMutationResultSchema.parse(
       await this.api.request(
-        `${notificationInboxPath}/${encodeURIComponent(z.string().uuid().parse(notificationId))}/read`,
+        `${notificationInboxPath}/${encodeURIComponent(z.uuid().parse(notificationId))}/read`,
         { method: 'PUT', body: { read } },
       ),
     );
@@ -107,7 +107,7 @@ export class NotificationInboxService {
 
     return NotificationMutationResultSchema.parse(
       await this.api.request(
-        `${notificationInboxPath}/${encodeURIComponent(z.string().uuid().parse(notificationId))}`,
+        `${notificationInboxPath}/${encodeURIComponent(z.uuid().parse(notificationId))}`,
         { method: 'DELETE' },
       ),
     );

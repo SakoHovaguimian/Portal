@@ -11,7 +11,7 @@ export const EngagementRecordSchema = EngagementKeySchema.extend({
   liked: z.boolean(),
   saved: z.boolean(),
   rating: z.number().int().min(1).max(5).nullable(),
-  updatedAt: z.string().datetime(),
+  updatedAt: z.iso.datetime(),
   target: EngagementTargetSchema.nullable(),
 });
 

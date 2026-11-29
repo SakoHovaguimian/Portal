@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { NotificationCategorySchema } from './notificationCategory';
 
 export const NotificationInboxItemSchema = z.object({
-  id: z.string().uuid(),
-  userId: z.string().uuid(),
+  id: z.uuid(),
+  userId: z.uuid(),
   category: NotificationCategorySchema,
   title: z.string().max(200),
   body: z.string().max(4000),

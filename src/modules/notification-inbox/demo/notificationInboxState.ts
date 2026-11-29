@@ -141,17 +141,6 @@ export function getDemoNotificationInboxState(routing: ProjectRouting): DemoNoti
 }
 
 // **************************************
-// MARK: - GET DEMO EFFECTIVE TIMEZONE
-// **************************************
-
-export function getDemoEffectiveTimezone(userId: string) {
-
-  const settings = owner.portalNotificationInboxState?.settings.get(userId);
-  return settings?.timezone ?? settings?.lastTimezone ?? 'UTC';
-
-}
-
-// **************************************
 // MARK: - RESET DEMO NOTIFICATION INBOX STATE
 // **************************************
 

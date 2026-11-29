@@ -9,8 +9,8 @@ export const OnboardingProgressSchema = z.object({
   completedSteps: z.array(OnboardingStepSchema),
   profile: OnboardingProfileSchema,
   preferences: OnboardingPreferencesSchema,
-  completedAt: z.string().datetime().nullable(),
-  updatedAt: z.string().datetime(),
+  completedAt: z.iso.datetime().nullable(),
+  updatedAt: z.iso.datetime(),
 });
 
 export type OnboardingProgress = z.infer<typeof OnboardingProgressSchema>;

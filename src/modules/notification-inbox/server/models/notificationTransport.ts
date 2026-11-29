@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { NotificationCategorySchema } from '../../models/notificationCategory';
 
 export const NotificationTransportSchema = z.object({
-  id: z.string().uuid(),
-  user_id: z.string().uuid(),
+  id: z.uuid(),
+  user_id: z.uuid(),
   category: NotificationCategorySchema,
   title: z.string().max(200),
   body: z.string().max(4000),

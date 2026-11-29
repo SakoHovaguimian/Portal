@@ -9,7 +9,7 @@ export { CHAT_ATTACHMENT_TYPES } from './chatAttachmentMimeType';
 export const CHAT_ATTACHMENT_LIMIT = 5 * 1024 * 1024;
 
 export const ChatAttachmentSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   name: z.string(),
   size: z.number(),
   mimeType: ChatAttachmentMimeTypeSchema,

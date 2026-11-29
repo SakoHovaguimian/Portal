@@ -27,14 +27,6 @@ export const environment = {
   get demoMode() {
     return process.env.DEMO_MODE === 'true';
   },
-  get sessionSecret() {
-
-    const value = process.env.SESSION_SECRET;
-    if (this.demoMode) { return value || 'portal-demo-only-local-session-secret'; }
-    if (!value || value.length < 32 || value.includes('replace-with')) { throw new Error(strings.environment.secret); }
-    return value;
-
-  },
   get apiUrl() {
 
     const url = new URL(required('PORTAL_API_URL'));

@@ -26,7 +26,7 @@ async function main() {
   if (!Object.keys(options).length) { options = await promptOptions(copy, identity); }
   const root = await realpath(process.cwd());
   const settings = buildSettings(options, copy, identity);
-  const plan = await createPlan(root, settings, Boolean(options.force));
+  const plan = await createPlan(root, settings);
   const data = {
     profile: settings.configuration.profile,
     name: settings.identity.name,
@@ -54,8 +54,7 @@ async function main() {
   }
   if (plan.conflict && !options.force) { throw initializerError('existingHint'); }
   if (plan.conflict) { console.log(copy.overwriteBody); }
-  const packageData = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-  plan.files.find((file) => file.path === '.env.local').content = environmentContent(settings, packageData.version);
+  plan.files.find((file) => file.path === '.env.local').content = environmentContent(settings, plan.templateVersion);
   await applyFiles(root, plan.files, plan.snapshots);
   console.log(copy.completeBody);
   if (settings.environment === 'live') { console.log(copy.liveBody); }

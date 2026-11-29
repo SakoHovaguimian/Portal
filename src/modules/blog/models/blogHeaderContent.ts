@@ -6,7 +6,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogHeaderContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('header'),
     metaData: z
       .object({
@@ -23,5 +23,5 @@ export const BlogHeaderContentSchema = z
 export type BlogHeaderContent = z.infer<typeof BlogHeaderContentSchema>;
 
 export const BlogReadableHeaderContentSchema = BlogHeaderContentSchema.extend({
-  metaData: z.object({ text: z.string() }).passthrough(),
-}).passthrough();
+  metaData: z.object({ text: z.string() }).loose(),
+}).loose();

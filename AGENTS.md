@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Portal is a Node 22 / TypeScript web template using Next.js 16.4.5, React 19.2.4, Tailwind v4, and TanStack Query. It is one npm application. This file is the task index; detailed rules live in the linked guides.
+Portal is a Node 22 / TypeScript web template using Next.js 16, React 19, Tailwind v4, and TanStack Query. It is one npm application. The [package manifest](package.json) pins the framework versions. This file is the task index; detailed rules live in the linked guides.
 
 ## Standing rules
 

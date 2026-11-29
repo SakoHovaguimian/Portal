@@ -221,7 +221,7 @@ Canonical model and derived schema layout:
 
 ```ts
 export const ArticleSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   title: z.string(),
   visibility: VisibilitySchema,
 });

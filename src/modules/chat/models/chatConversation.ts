@@ -5,12 +5,12 @@ import { ChatMemberSchema } from './chatMember';
 import { ConversationMessageSchema } from './conversationMessage';
 
 export const ChatConversationSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   kind: ChatConversationKindSchema,
   name: z.string(),
   description: z.string(),
   members: z.array(ChatMemberSchema),
-  updatedAt: z.string().datetime(),
+  updatedAt: z.iso.datetime(),
   lastMessage: ConversationMessageSchema.nullable(),
   unreadCount: z.number().int(),
   muted: z.boolean(),

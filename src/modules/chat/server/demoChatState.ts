@@ -2,7 +2,6 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 
 import { projectConfiguration } from '@/config/projectConfiguration';
-import type { UserTransport } from '@/services/api/models/userTransport';
 import { users as fixtureUsers } from '@/services/demo/demoFixtures';
 import { getDemoState } from '@/services/demo/demoState';
 import { portalChatStrings as copy } from '@/strings';
@@ -82,9 +81,8 @@ export function resetDemoChatAccount(userId: string) {
 // MARK: - GET DEMO CHAT WORKSPACE
 // **************************************
 
-export function getDemoChatWorkspace(actor: Pick<UserTransport, 'id' | 'first_name' | 'last_name' | 'email'>): DemoChatWorkspace {
+export function getDemoChatWorkspace(): DemoChatWorkspace {
 
-  void actor.id;
   const accounts = getDemoState().users.filter((user) => !user.deleted && !user.disabled).map((user) => ({
     id: user.id,
     name: `${user.first_name} ${user.last_name}`.trim(),

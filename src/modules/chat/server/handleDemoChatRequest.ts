@@ -18,7 +18,7 @@ import { validateChatAttachment } from './validateChatAttachment';
 // MARK: - HANDLE DEMO CHAT REQUEST
 // **************************************
 
-export async function handleDemoChatRequest(request: Request, path: string, actor: Pick<UserTransport, 'id' | 'first_name' | 'last_name' | 'email'>, options: {
+export async function handleDemoChatRequest(request: Request, path: string, actor: Pick<UserTransport, 'id'>, options: {
     empty?: boolean;
 } = {}): Promise<Response | null> {
 
@@ -34,7 +34,7 @@ export async function handleDemoChatRequest(request: Request, path: string, acto
   if (extra.length) {
     throw new NotFoundError();
   }
-  const state = getDemoChatWorkspace(actor);
+  const state = getDemoChatWorkspace();
   const method = request.method;
 
   // **************************************

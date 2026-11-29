@@ -1,10 +1,10 @@
 # Portal
 
-A single npm application built with Next.js **16.4.5**, React **19.2.4**, strict TypeScript, Tailwind CSS v4, and TanStack Query. Domain modules call an API client through an authenticated Next.js backend proxy. Shared React Aria/Radix UI primitives and Portal’s loadable light/dark theme objects live in the same application.
+A single npm application built with Next.js 16, React 19, strict TypeScript, Tailwind CSS v4, and TanStack Query. Domain modules call an API client through an authenticated Next.js backend proxy. Shared React Aria/Radix UI primitives and Portal’s loadable light/dark theme objects live in the same application. The [package manifest](package.json) pins the framework versions.
 
 ## Start with the demo
 
-Requires Node 22.13 or newer in the Node 22 release line.
+Requires Node 22.13 or newer in the Node 22 release line. With nvm, run `nvm install` in the project directory to select a supported Node 22 release.
 
 ```sh
 npm ci
@@ -69,7 +69,7 @@ npm run check:strings
 npm run check:dependencies
 ```
 
-The repository contains no tests by instruction. `check` runs ESLint with zero warnings allowed, route-aware TypeScript, Next.js editor plugin diagnostics, display-string checks, semantic-color checks, shared-control checks, and Tailwind canonical-class checks. Keep the npm lockfile committed. A weekly dependency audit and Dependabot updates are configured under `.github/`; see [dependency maintenance](docs/DEPENDENCIES.md).
+`check` runs ESLint with zero warnings allowed, route-aware TypeScript, Next.js editor plugin diagnostics, display-string checks, semantic-color checks, shared-control checks, and Tailwind canonical-class checks. The [verification workflow](.github/workflows/verify.yml) runs these checks and the demo production build on pull requests and pushes to main or master. Keep the npm lockfile committed. A weekly dependency audit and Dependabot updates are configured under `.github/`. See [dependency maintenance](docs/DEPENDENCIES.md).
 
 ## Find your way around
 

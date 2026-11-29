@@ -50,7 +50,7 @@ export function localDateTimeInstants(
   const withSeconds = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)
     ? `${value}:00`
     : value;
-  if (!z.string().datetime().safeParse(`${withSeconds}Z`).success) { return []; }
+  if (!z.iso.datetime().safeParse(`${withSeconds}Z`).success) { return []; }
   const wall = new Date(`${withSeconds}Z`);
   const canonical = wall.toISOString().slice(0, -1);
   try {

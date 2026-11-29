@@ -11,7 +11,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogLinkContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('link'),
     metaData: z
       .object({
@@ -31,5 +31,5 @@ export type BlogLinkContent = z.infer<typeof BlogLinkContentSchema>;
 export const BlogReadableLinkContentSchema = BlogLinkContentSchema.extend({
   metaData: z
     .object({ url: BlogReadableContentUrlSchema, text: z.string() })
-    .passthrough(),
-}).passthrough();
+    .loose(),
+}).loose();

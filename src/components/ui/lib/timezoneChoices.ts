@@ -1,9 +1,9 @@
 import { strings } from '@/strings';
 
-import { addressTimezoneCountries } from './addressTimezoneCountries';
+import { ianaTimezones } from '../data/ianaTimezones';
 
 const labels = strings.address;
-export const featuredTimezones = [
+const featuredTimezones = [
   { code: 'America/Detroit', label: labels.timezones.eastern },
   { code: 'America/Chicago', label: labels.timezones.central },
   { code: 'America/Denver', label: labels.timezones.mountain },
@@ -17,17 +17,11 @@ export const featuredTimezones = [
 
 // Every supported IANA timezone is available; keep the familiar named aliases.
 const supported = new Set([
+  'UTC',
   ...Intl.supportedValuesOf('timeZone'),
-  ...Object.keys(addressTimezoneCountries),
+  ...ianaTimezones,
   ...featuredTimezones.map((item) => item.code),
 ]);
-export function defaultPortalTimezone() {
-
-  const code = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return supported.has(code) ? code : 'UTC';
-
-}
-supported.add('UTC');
 
 export const timezoneChoices = Array.from(supported)
   .sort()

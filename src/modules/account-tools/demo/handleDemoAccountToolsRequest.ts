@@ -151,7 +151,7 @@ export async function handleDemoAccountToolsRequest(
       }
       if (id && method === 'DELETE') {
 
-        z.string().uuid().parse(id);
+        z.uuid().parse(id);
         const device = state.devices.find(
           (device) => device.id === id && device.userId === current.id,
         );
@@ -212,7 +212,7 @@ export async function handleDemoAccountToolsRequest(
       }
       if (id && action === 'attempts' && method === 'GET') {
 
-        z.string().uuid().parse(id);
+        z.uuid().parse(id);
         const deliveryExists = state.deliveries.some(
           (delivery) => delivery.id === id,
         );

@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
 export const UserSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   externalId: z.string(),
   firstName: z.string().trim().min(1).max(80),
   lastName: z.string().trim().min(1).max(80),
-  email: z.string().email(),
+  email: z.email(),
   phoneNumber: z.string().nullable().default(null),
-  dateOfBirth: z.string().datetime().nullable().default(null),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  dateOfBirth: z.iso.datetime().nullable().default(null),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
   deleted: z.boolean().default(false),
 });
 
@@ -19,7 +19,7 @@ export const UserMutationInputSchema = UserSchema.pick({
   phoneNumber: true,
   dateOfBirth: true,
 }).extend({
-  email: z.string().email(),
+  email: z.email(),
 });
 
 export type User = z.infer<typeof UserSchema>;

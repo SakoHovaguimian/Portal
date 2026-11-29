@@ -11,7 +11,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogEmbedContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('embed'),
     metaData: z
       .object({
@@ -36,5 +36,5 @@ export const BlogReadableEmbedContentSchema = BlogEmbedContentSchema.extend({
       title: z.string(),
       caption: z.string().optional(),
     })
-    .passthrough(),
-}).passthrough();
+    .loose(),
+}).loose();

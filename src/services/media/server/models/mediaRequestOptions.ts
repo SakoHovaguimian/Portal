@@ -1,3 +1,5 @@
+import type { BackendForward } from '@/services/api/models/backendForward';
+
 import type { MediaActor } from './mediaActor';
 
 export interface MediaRequestOptions {
@@ -5,5 +7,5 @@ export interface MediaRequestOptions {
   path: string;
   actor: MediaActor | null;
   demoMode: boolean;
-  forward?: (request: Request, path: string) => Promise<Response>;
+  forward?: BackendForward;
 }

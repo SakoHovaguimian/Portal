@@ -32,7 +32,7 @@ export async function handleLiveChatRequest(request: Request, path: string, forw
     throw new NotFoundError();
   }
   if (id) {
-    z.string().uuid().parse(id);
+    z.uuid().parse(id);
   }
   const method = request.method;
   let schema: z.ZodType | undefined;

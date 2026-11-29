@@ -10,7 +10,7 @@ export const NotificationBulkReadInputSchema = z.discriminatedUnion('scope', [
   NotificationReadInputSchema.extend({
     scope: z.literal('SELECTED'),
     ids: z
-      .array(z.string().uuid())
+      .array(z.uuid())
       .min(1)
       .max(100)
       .refine((ids) => {

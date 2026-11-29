@@ -7,10 +7,10 @@ export { AccountDeviceTypeSchema } from './accountDeviceType';
 export type { AccountDeviceType } from './accountDeviceType';
 
 export const AccountDeviceSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   deviceType: AccountDeviceTypeSchema,
-  createdAt: z.string().datetime().nullable(),
-  updatedAt: z.string().datetime().nullable(),
+  createdAt: z.iso.datetime().nullable(),
+  updatedAt: z.iso.datetime().nullable(),
 });
 
 export type AccountDevice = z.infer<typeof AccountDeviceSchema>;

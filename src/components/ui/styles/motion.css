@@ -835,18 +835,6 @@
     width: 100%;
   }
 }
-@media (forced-colors: active) {
-  .ui-choice {
-    appearance: auto;
-  }
-  .ui-checkbox-mark,
-  .ui-checkbox-mixed,
-  .ui-radio-dot,
-  .ui-choice-frame::after,
-  .ui-switch-frame::after {
-    display: none;
-  }
-}
 
 /* Conversation entries share the application's motion timing and reduced-motion contract. */
 @keyframes ui-chat-message-enter {
@@ -862,11 +850,6 @@
 .ui-chat-message {
   animation: ui-chat-message-enter var(--motion-duration-base)
     var(--motion-ease-out) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ui-chat-message {
-    animation: none;
-  }
 }
 
 /* Preview the insertion gap while the picked-up row follows the pointer. */
@@ -917,19 +900,8 @@
   border-end-start-radius: var(--ui-reorder-outer-radius);
   border-end-end-radius: var(--ui-reorder-outer-radius);
 }
-@media (prefers-reduced-motion: reduce) {
-  .ui-reorder-row {
-    transition: none;
-  }
-}
 
 html[data-motion='reduced'] {
-  :where([class*='ui-'], [class*='ui-'] *),
-  .ui-choice-frame::after,
-  .ui-switch-frame::after {
-    animation: none !important;
-    transition: none !important;
-  }
   .ui-button:is(:active, [data-pressed]),
   .ui-select-trigger:is(:active, [data-pressed]),
   .ui-selection-tile:active,

@@ -16,6 +16,8 @@ Author actions, headings, field labels, navigation, table headers, options, and 
 
 Do not write tests. Run `npm run check`, `DEMO_MODE=true npm run build`, and `git diff --check`. Use the demo for browser and HTTP smoke checks. Do not run Xcode builds unless explicitly asked. Do not make live writes, trigger browser permission prompts, or emit production analytics as generic verification.
 
+TypeScript flags unused locals and parameters during the check. If a callback signature requires an unused parameter before one it consumes, prefix that parameter with an underscore.
+
 For a service change, verify real wiring, error recovery, demo behavior, and cleanup. For a UI change, inspect desktop and narrow widths, loading/error/empty/success states, keyboard behavior, and a sibling screen. Record what was actually checked and what needs configured external services.
 
 ## Continuity

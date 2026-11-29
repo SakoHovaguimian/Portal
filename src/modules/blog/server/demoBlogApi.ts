@@ -6,7 +6,8 @@ import {
   OwnershipError,
   ValidationError,
 } from '@/errors/domainErrors';
-import { uploadDemoPublicImage } from '@/services/media/server/demoPublicImages';
+import { canManageContent } from '@/services/auth/permissions';
+import type { MediaActor } from '@/services/media/server/models/mediaActor';
 import { portalPublishingStrings } from '@/strings';
 
 import { blogContentText } from '@/modules/blog/content/blogContentText';
@@ -18,7 +19,6 @@ import { blogCategoryLabel } from '@/modules/blog/models/blogCategory';
 import type { BlogCoverChoice } from '@/modules/blog/models/blogCoverChoice';
 import { BlogQuerySchema } from '@/modules/blog/models/blogQuery';
 import { BlogRevisionInputSchema } from '@/modules/blog/models/blogRevisionInput';
-import type { DemoBlogActor } from '../models/demoBlogActor';
 import { getDemoBlogState } from './demoBlogState';
 
 const copy = portalPublishingStrings.article;
@@ -37,7 +37,7 @@ const json = (body: unknown, status = 200) =>
 export async function handleDemoBlogRequest(
   request: Request,
   path: string,
-  actor: DemoBlogActor | null,
+  actor: MediaActor | null,
   options: { empty?: boolean } = {},
 ): Promise<Response | null> {
 
@@ -48,13 +48,7 @@ export async function handleDemoBlogRequest(
   if (resource !== 'blog') { return null; }
   if (rest.length) { throw new NotFoundError(copy.missingArticleHint); }
   if (isPublic && request.method !== 'GET') { throw new OwnershipError(copy.permissionErrorHint); }
-  if (!isPublic && actor?.role !== 'admin' && actor?.role !== 'superadmin') { throw new OwnershipError(copy.permissionErrorHint); }
-  if (
-    !isPublic &&
-    id === 'media' &&
-    action === 'upload' &&
-    request.method === 'POST'
-  ) { return uploadDemoPublicImage(request); }
+  if (!isPublic && !canManageContent(actor?.role)) { throw new OwnershipError(copy.permissionErrorHint); }
   const articles = getDemoBlogState();
   if (id === '_options' && !action && request.method === 'GET') {
 

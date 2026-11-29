@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     if (!trustedMutation(request)) { throw new OwnershipError(strings.errors.untrusted); }
     const input = SessionActionInputSchema.parse(await request.json());
     const runtime = await getEffectiveRuntime();
-    const container = await getContainer();
+    const container = await getContainer(runtime.demoMode);
     let session;
     if (input.action === 'preset') {
 
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
       }
       session = {
         auth,
-        user: await getProfileSession(auth, runtime.demoMode),
+        user: await getProfileSession(auth, container),
         demo: runtime.demoMode,
       };
 
@@ -115,7 +115,7 @@ export async function PUT(request: Request) {
     const container = await getContainer();
     const session = await container.sessionService.valid();
     if (!session) { throw new AuthError(strings.errors.sessionExpired); }
-    const user = await getProfileSession(session.auth, session.demo);
+    const user = await getProfileSession(session.auth, container);
     const updated = await container.sessionService.updateProfile(session, user);
     if (!updated) { throw new AuthError(strings.errors.sessionExpired); }
     return Response.json(container.sessionService.toPublic(updated), {

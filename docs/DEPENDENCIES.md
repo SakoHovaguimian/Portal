@@ -6,7 +6,13 @@ Portal keeps npm's lockfile committed and uses Node 22. Run `npm ci` for reprodu
 
 `.github/workflows/dependency-audit.yml` audits pull requests that change npm manifests, manifest changes on main/master, every Monday, and manual dispatches. It uses read-only repository permissions and installs with lifecycle scripts disabled because this job only audits metadata. GitHub's configured workflow-failure notifications provide the failure signal. The schedule becomes active after the workflow is pushed to the default branch with Actions enabled; local file creation does not activate a hosted schedule.
 
-`.github/dependabot.yml` checks npm and GitHub Actions weekly. Next.js and its ESLint configuration are grouped, as are React/React DOM and their types. Review updates, preserve paired versions, run `npm run check`, build in demo mode, and exercise affected workflows before merging.
+`.github/dependabot.yml` checks npm and GitHub Actions weekly. Its groups pair Next.js with its environment loader and ESLint configuration, React with React DOM and their types, and Tailwind with its Node and PostCSS packages. The Tailwind checker imports the Node package directly. Review updates, run `npm run check`, build in demo mode, and exercise affected workflows before merging.
+
+## November 29, 2026 Update
+
+- Next.js, `@next/env`, and `eslint-config-next` are pinned to 16.4.6. React and React DOM are pinned to 19.2.9.
+- Updating the existing `typescript-eslint` dependency to 8.74.0 resolved seven moderate audit findings through its supported minimatch dependency. The full npm audit returned zero findings for the updated lockfile.
+- ESLint 9.39.5 is deprecated upstream. The locked React, JSX accessibility, and import plugins declare ESLint peer ranges ending at 9. Review those ranges together when upgrading ESLint.
 
 ## November 3, 2026 Update
 

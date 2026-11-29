@@ -269,7 +269,7 @@ export async function handleLiveNotificationInboxRequest(
     }
     if (resource) {
 
-      const id = encodeURIComponent(z.string().uuid().parse(resource));
+      const id = encodeURIComponent(z.uuid().parse(resource));
       if (!action && request.method === 'GET') {
 
         const item = await readNotificationResponse(

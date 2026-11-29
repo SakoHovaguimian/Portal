@@ -3,7 +3,7 @@ import 'server-only';
 import type { PortalModule } from '@/config/models/portalModule';
 
 import { handleDemoOnboardingRequest } from './demo/handleDemoOnboardingRequest';
-import { resetDemoOnboardingState } from './demo/onboardingState';
+import { resetDemoOnboardingAccount, resetDemoOnboardingState } from './demo/onboardingState';
 
 export const onboardingModule: PortalModule = {
   id: 'onboarding',
@@ -12,5 +12,6 @@ export const onboardingModule: PortalModule = {
   demo: {
     handle: handleDemoOnboardingRequest,
     reset: resetDemoOnboardingState,
+    resetAccount: resetDemoOnboardingAccount,
   },
 };

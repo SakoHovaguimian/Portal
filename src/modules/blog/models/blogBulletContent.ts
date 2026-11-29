@@ -6,7 +6,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogBulletContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('bullet'),
     metaData: z
       .object({
@@ -28,5 +28,5 @@ export const BlogBulletContentSchema = z
 export type BlogBulletContent = z.infer<typeof BlogBulletContentSchema>;
 
 export const BlogReadableBulletContentSchema = BlogBulletContentSchema.extend({
-  metaData: z.object({ items: z.array(z.string()) }).passthrough(),
-}).passthrough();
+  metaData: z.object({ items: z.array(z.string()) }).loose(),
+}).loose();

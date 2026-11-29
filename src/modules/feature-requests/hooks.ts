@@ -60,7 +60,7 @@ export function useCreateFeatureRequest() {
         queryKey: queryKeys.featureRequests._def,
       });
       void queryClient.invalidateQueries({
-        queryKey: queryKeys.dashboard.overview.queryKey,
+        queryKey: queryKeys.dashboard._def,
       });
 
     },
@@ -87,13 +87,10 @@ export function useUpdateFeatureRequest(featureRequestId: string) {
         request,
       );
       void queryClient.invalidateQueries({
-        queryKey: queryKeys.featureRequests.detail(featureRequestId).queryKey,
-      });
-      void queryClient.invalidateQueries({
         queryKey: queryKeys.featureRequests._def,
       });
       void queryClient.invalidateQueries({
-        queryKey: queryKeys.dashboard.overview.queryKey,
+        queryKey: queryKeys.dashboard._def,
       });
 
     },
@@ -116,7 +113,7 @@ export function useDeleteFeatureRequest(featureRequestId: string) {
         queryKey: queryKeys.featureRequests._def,
       });
       void queryClient.invalidateQueries({
-        queryKey: queryKeys.dashboard.overview.queryKey,
+        queryKey: queryKeys.dashboard._def,
       });
 
     },

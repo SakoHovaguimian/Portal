@@ -5,7 +5,7 @@ export const FirebaseAuthSessionSchema = z.object({
   refreshToken: z.string().min(1),
   expiresAt: z.number(),
   externalId: z.string(),
-  email: z.string().email(),
+  email: z.email(),
 });
 
 export type FirebaseAuthSession = z.infer<typeof FirebaseAuthSessionSchema>;

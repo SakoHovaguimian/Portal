@@ -3,11 +3,11 @@ import { z } from 'zod';
 import { UserSchema } from './user';
 
 export const FeatureRequestSchema = z.object({
-  id: z.string().uuid(),
-  userId: z.string().uuid(),
+  id: z.uuid(),
+  userId: z.uuid(),
   message: z.string().trim().min(1).max(1000),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
   deleted: z.boolean().default(false),
   user: UserSchema.nullable().optional(),
 });

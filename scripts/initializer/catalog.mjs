@@ -1,6 +1,6 @@
 import ts from 'typescript';
 
-export function readLiteral(node) {
+function readLiteral(node) {
 
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) { return node.text; }
   if (ts.isNumericLiteral(node)) { return Number(node.text); }

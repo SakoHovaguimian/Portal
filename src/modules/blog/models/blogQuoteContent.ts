@@ -6,7 +6,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogQuoteContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('quote'),
     metaData: z
       .object({
@@ -30,5 +30,5 @@ export type BlogQuoteContent = z.infer<typeof BlogQuoteContentSchema>;
 export const BlogReadableQuoteContentSchema = BlogQuoteContentSchema.extend({
   metaData: z
     .object({ text: z.string(), attribution: z.string().optional() })
-    .passthrough(),
-}).passthrough();
+    .loose(),
+}).loose();

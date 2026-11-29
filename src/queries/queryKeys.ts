@@ -1,10 +1,8 @@
 import { createQueryKeyStore } from '@lukemorales/query-key-factory';
 
 /**
- * Typed query key store for React Query.
- *
- * This provides compile-time safety for query keys, preventing typos and
- * enabling IDE autocomplete. All query keys should be defined here.
+ * Query keys shared by the user directory, feature requests, and dashboard.
+ * Other features own their query keys in their modules.
  *
  * @example
  * // In a hook:
@@ -18,16 +16,11 @@ import { createQueryKeyStore } from '@lukemorales/query-key-factory';
  * queryClient.invalidateQueries({ queryKey: queryKeys.users._def });
  */
 export const queryKeys = createQueryKeyStore({
-  auth: {
-    session: null,
-  },
   users: {
-    all: null,
     list: (query: string) => [query],
     detail: (userId: string) => [userId],
   },
   featureRequests: {
-    all: null,
     list: (query: string) => [query],
     detail: (featureRequestId: string) => [featureRequestId],
   },
@@ -37,9 +30,6 @@ export const queryKeys = createQueryKeyStore({
     modelDetail: (modelKey: string) => [modelKey],
     records: (modelKey: string, search: string) => [modelKey, search],
   },
-  appearance: {
-    preference: null,
-  },
 });
 
 /**
@@ -47,7 +37,6 @@ export const queryKeys = createQueryKeyStore({
  * Values are in milliseconds.
  */
 export const staleTimes = {
-  authSession: 1000 * 60 * 5, // 5 minutes
   users: 1000 * 60, // 1 minute
   featureRequests: 1000 * 30, // 30 seconds
   dashboard: 1000 * 15, // 15 seconds

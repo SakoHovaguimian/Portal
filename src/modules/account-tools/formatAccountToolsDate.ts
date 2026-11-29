@@ -10,11 +10,3 @@ export function formatAccountToolsDate(value: string | null) {
     : copy.common.notRecorded;
 
 }
-
-export function formatTokenCount(value: number | null) {
-
-  return value === null
-    ? copy.common.notRecorded
-    : new Intl.NumberFormat('en-US').format(value);
-
-}

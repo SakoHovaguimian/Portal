@@ -8,11 +8,11 @@ const copy = portalPublishingStrings.builder;
 
 export const StoredBlogContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.string().min(1).max(100),
     metaData: StoredBlogMetadataSchema,
   })
-  .passthrough()
+  .loose()
   .superRefine((block, context) => {
 
     const additional = Object.fromEntries(

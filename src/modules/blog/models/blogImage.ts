@@ -26,6 +26,6 @@ export const BlogReadableImageSchema = z
     alt: z.string(),
     caption: z.string().optional(),
   })
-  .passthrough();
+  .loose();
 
 export type BlogReadableImage = z.infer<typeof BlogReadableImageSchema>;

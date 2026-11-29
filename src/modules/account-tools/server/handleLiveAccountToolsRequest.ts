@@ -179,7 +179,7 @@ export async function handleLiveAccountToolsRequest(
 
           const device = await read(
             AccountDeviceTransportSchema,
-            `/devices/${encodeURIComponent(z.string().uuid().parse(id))}`,
+            `/devices/${encodeURIComponent(z.uuid().parse(id))}`,
           );
           if (userId && device.user_id !== userId) { throw new OwnershipError(); }
           await call('/devices', 'DELETE', {
@@ -248,7 +248,7 @@ export async function handleLiveAccountToolsRequest(
           );
           const result = await read(
             accountToolsPageSchema(NotificationAttemptTransportSchema),
-            `/notification-deliveries/${encodeURIComponent(z.string().uuid().parse(id))}/attempts?${accountToolsQueryParams(paging)}`,
+            `/notification-deliveries/${encodeURIComponent(z.uuid().parse(id))}/attempts?${accountToolsQueryParams(paging)}`,
           );
           const attempts = result.data.map(mapNotificationAttempt);
           const responseBody = {

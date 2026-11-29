@@ -1,7 +1,6 @@
 import 'server-only';
 
 import { demoPresetForUser } from '@/services/demo/demoPresets';
-import { getDemoState } from '@/services/demo/demoState';
 import type { DemoUser } from '@/services/demo/models/demoUser';
 
 import type { OnboardingProgress } from '../models/onboardingProgress';
@@ -62,14 +61,11 @@ export function createDemoOnboarding(user: DemoUser) {
 }
 
 // **************************************
-// MARK: - RESTART DEMO ONBOARDING
+// MARK: - RESET DEMO ONBOARDING ACCOUNT
 // **************************************
 
-export function restartDemoOnboarding(userId: string) {
-
-  const user = getDemoState().users.find((user) => user.id === userId);
-  if (user) { createDemoOnboarding(user); }
-
+export function resetDemoOnboardingAccount(userId: string) {
+  getOnboardingState().delete(userId);
 }
 
 // **************************************

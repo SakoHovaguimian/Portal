@@ -14,7 +14,7 @@ const copy = portalPublishingStrings.article;
 const builderCopy = portalPublishingStrings.builder;
 
 const BlogArticleFieldsSchema = z.object({
-  id: z.string().uuid(),
+  id: z.uuid(),
   slug: z
     .string()
     .trim()
@@ -33,9 +33,9 @@ const BlogArticleFieldsSchema = z.object({
   category: StoredBlogCategorySchema,
   cover: StoredBlogCoverSchema,
   status: BlogStatusSchema,
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  publishedAt: z.string().datetime().nullable(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+  publishedAt: z.iso.datetime().nullable(),
   revision: z.number().int().min(1),
 });
 export const BlogArticleSchema = BlogArticleFieldsSchema;

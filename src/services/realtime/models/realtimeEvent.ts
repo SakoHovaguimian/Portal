@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
 const BaseSchema = z.object({
-  event_id: z.string().uuid(),
-  occurred_at: z.string().datetime(),
+  event_id: z.uuid(),
+  occurred_at: z.iso.datetime(),
 });
 export const RealtimeEventSchema = z.discriminatedUnion('event_type', [
   BaseSchema.extend({
@@ -11,7 +11,7 @@ export const RealtimeEventSchema = z.discriminatedUnion('event_type', [
       'chat.message_updated',
       'chat.message_deleted',
     ]),
-    data: z.object({ message_id: z.string().uuid() }),
+    data: z.object({ message_id: z.uuid() }),
   }),
   BaseSchema.extend({
     event_type: z.literal('notification'),

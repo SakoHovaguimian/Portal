@@ -160,8 +160,17 @@
 }
 
 @media (forced-colors: active) {
-  .ui-choice {
+  .ui-choice,
+  .ui-switch {
     -webkit-appearance: auto;
     appearance: auto;
+  }
+  .ui-checkbox-mark,
+  .ui-checkbox-mixed,
+  .ui-radio-dot,
+  .ui-switch-thumb,
+  .ui-choice-frame::after,
+  .ui-switch-frame::after {
+    display: none;
   }
 }

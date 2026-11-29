@@ -145,16 +145,6 @@ main [id] {
   scroll-margin-top: 12rem;
 }
 
-@media (forced-colors: active) {
-  .ui-switch {
-    appearance: auto;
-  }
-
-  .ui-switch + span {
-    display: none;
-  }
-}
-
 html[data-motion='reduced'] {
   scroll-behavior: auto;
 }

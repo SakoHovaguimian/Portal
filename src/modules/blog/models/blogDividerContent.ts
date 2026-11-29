@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const BlogDividerContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('divider'),
     metaData: z.object({}),
   })
@@ -12,6 +12,6 @@ export type BlogDividerContent = z.infer<typeof BlogDividerContentSchema>;
 
 export const BlogReadableDividerContentSchema = BlogDividerContentSchema.extend(
   {
-    metaData: z.object({}).passthrough(),
+    metaData: z.object({}).loose(),
   },
-).passthrough();
+).loose();

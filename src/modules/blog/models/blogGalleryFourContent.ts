@@ -8,7 +8,7 @@ const copy = portalPublishingStrings.builder;
 
 export const BlogGalleryFourContentSchema = z
   .object({
-    id: z.string().uuid(),
+    id: z.uuid(),
     contentType: z.literal('gallery4'),
     metaData: z
       .object({
@@ -30,5 +30,5 @@ export const BlogReadableGalleryFourContentSchema =
         images: z.array(BlogReadableImageSchema),
         caption: z.string().optional(),
       })
-      .passthrough(),
-  }).passthrough();
+      .loose(),
+  }).loose();

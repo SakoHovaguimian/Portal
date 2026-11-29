@@ -1,6 +1,5 @@
 import 'server-only';
-import { environment } from '@/config/environment';
-import { getContainer } from '@/container';
+import type { ServiceContainer } from '@/container';
 import { AuthError } from '@/errors/domainErrors';
 import type { SessionUser } from '@/models/sessionUser';
 import { mapUserTransportToDomain } from '@/services/api/domainMappers';
@@ -16,21 +15,13 @@ import type { UserProfileTransport } from './models/userProfileTransport';
 
 export async function getProfileSession(
   auth: FirebaseAuthSession,
-  demoMode = environment.demoMode,
+  container: ServiceContainer,
 ): Promise<SessionUser> {
 
-  const transport = demoMode
+  const transport = container.demoMode
     ? getDemoState().users.find((user) => user.external_id === auth.externalId)
-    : await (
-      await getContainer()
-    ).apiClient.request<
-        UserProfileTransport
-      >('/users/profile', auth.idToken);
-  if (
-    !transport ||
-    transport.deleted ||
-    ('disabled' in transport && transport.disabled)
-  ) { throw new AuthError(); }
+    : await container.apiClient.request<UserProfileTransport>('/users/profile', auth.idToken);
+  if (!transport || transport.deleted || transport.disabled) { throw new AuthError(); }
   const user = mapUserTransportToDomain(transport);
   return {
     id: user.id,
@@ -38,9 +29,7 @@ export async function getProfileSession(
     email: user.email,
     firstName: user.firstName,
     lastName: user.lastName,
-    role: mapUserRoleTransport(
-      'role' in transport ? transport.role : undefined,
-    ),
+    role: mapUserRoleTransport(transport.role),
   };
 
 }

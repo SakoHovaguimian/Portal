@@ -144,7 +144,7 @@ export async function handleNotificationInboxRequest(
 
   const requireNotification = (id: string) => {
 
-    z.string().uuid().parse(id);
+    z.uuid().parse(id);
     const item = state.notifications.find(
       (item) => item.id === id && isNotificationVisible(item),
     );
