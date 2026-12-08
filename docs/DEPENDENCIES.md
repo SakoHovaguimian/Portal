@@ -8,6 +8,11 @@ Portal keeps npm's lockfile committed and uses Node 22. Run `npm ci` for reprodu
 
 `.github/dependabot.yml` checks npm and GitHub Actions weekly. Its groups pair Next.js with its environment loader and ESLint configuration, React with React DOM and their types, and Tailwind with its Node and PostCSS packages. The Tailwind checker imports the Node package directly. Review updates, run `npm run check`, build in demo mode, and exercise affected workflows before merging.
 
+## December 8, 2026 Update
+
+- Updated the locked `cross-spawn` to 7.1.2, the TypeScript ESLint copy of `minimatch` to 11.0.11, and `websocket-driver` to 0.8.3 within their parents' declared ranges.
+- Socket.IO stays on `socket.io-client` 4.8.4. Its `engine.io-client` dependency still requests `ws` `~8.21.0`, so a scoped npm override selects the patched 8.23 line. Remove the override when the Socket.IO dependency chain accepts a patched `ws` release, then repeat the full and production audits.
+
 ## November 29, 2026 Update
 
 - Next.js, `@next/env`, and `eslint-config-next` are pinned to 16.4.6. React and React DOM are pinned to 19.2.9.
