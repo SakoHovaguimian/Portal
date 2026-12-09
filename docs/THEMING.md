@@ -18,6 +18,7 @@ Open **Appearance** to select a theme. The component library uses the same contr
 | Dusk        | Lavender/plum surfaces, rounded panels, tinted elevation                                | Balanced spacing and subdued movement             |
 | macOS / iOS | Grouped neutral surfaces, blue actions, green switches, rounded tracks and white thumbs | Apple system font stacks and native-style density |
 | Carbon      | Near-black dark surfaces, jade actions, large control and panel corners                 | Instrument Sans, 16px body and controls           |
+| Warm Blue   | Warm neutrals, vivid blue actions, pill buttons, subtle bottom elevation                | Instrument Sans, compact controls                 |
 
 Every preset supplies light and dark backgrounds, foregrounds, palette, shadows, borders, and state opacity. Shape, type, rhythm, and motion remain consistent between its modes.
 

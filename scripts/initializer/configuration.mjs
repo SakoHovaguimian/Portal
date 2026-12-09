@@ -55,7 +55,7 @@ export const profiles = {
   content: ['dashboard', 'users', 'publishing', 'media', 'accountTools', 'engagement'],
 };
 
-export const themeIds = ['portal', 'studio', 'atelier', 'blueprint', 'arcade', 'dusk', 'cupertino', 'carbon'];
+export const themeIds = ['portal', 'studio', 'atelier', 'blueprint', 'arcade', 'dusk', 'cupertino', 'carbon', 'warm-blue'];
 
 export function createModules(enabled) {
 

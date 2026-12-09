@@ -1,6 +1,5 @@
 import { componentBrowserStrings as copy } from '@/strings';
 
-import { ComponentIndex } from './components/ComponentIndex';
 import { componentCategories, componentSpecimens } from './componentSpecimens';
 import { componentCategoryAnchor, componentLibraryAnchor } from './lib/showcaseAnchors';
 import type { ComponentCategory } from './models/componentCategory';
@@ -24,7 +23,7 @@ export function ComponentLibraryScreen() {
         id={id}
         tabIndex={-1}
         aria-labelledby={titleId}
-        className="grid min-w-0 gap-7 rounded-control"
+        className="flex min-w-0 flex-col gap-7"
       >
         <header className="grid min-w-0 gap-1.5 border-b-control border-secondary pb-4">
           <h3 id={titleId} className="m-0 text-xl font-semibold tracking-tight text-primary">
@@ -34,7 +33,7 @@ export function ComponentLibraryScreen() {
             {copy.categoryHints[category]}
           </p>
         </header>
-        <div className="grid min-w-0 gap-9 sm:gap-12">
+        <div className="flex min-w-0 flex-col gap-9 sm:gap-12">
           {items.map(renderSpecimen)}
         </div>
       </section>
@@ -47,7 +46,7 @@ export function ComponentLibraryScreen() {
       id={componentLibraryAnchor}
       aria-labelledby="component-library-title"
       tabIndex={-1}
-      className="grid min-w-0 gap-6 border-t-control border-secondary pt-7 sm:gap-8 sm:pt-10"
+      className="flex min-w-0 flex-col gap-8 sm:gap-12"
     >
       <header className="grid gap-2">
         <h2 id="component-library-title" className="m-0 text-3xl font-semibold tracking-tight text-primary">
@@ -57,11 +56,8 @@ export function ComponentLibraryScreen() {
           {copy.description}
         </p>
       </header>
-      <div className="grid min-w-0 items-start gap-7 xl:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] xl:gap-8">
-        <ComponentIndex />
-        <div className="grid min-w-0 gap-12 sm:gap-16">
-          {componentCategories.map(renderCategory)}
-        </div>
+      <div className="flex min-w-0 flex-col gap-12 sm:gap-16">
+        {componentCategories.map(renderCategory)}
       </div>
     </section>
   );

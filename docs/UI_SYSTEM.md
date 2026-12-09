@@ -1,6 +1,6 @@
 # Reusable UI foundation
 
-Every Portal project starts with the LeafLaunch Web component foundation in `src/components/ui`. Open `/dev-settings#component-library` after signing in to inspect foundations, motion, page patterns, controls, states, tables, reordering, Markdown, and media. The searchable index jumps to sections in a continuous page. Examples stay mounted and use local state. Appearance and the library share the same theme and motion controls.
+Every Portal project starts with the LeafLaunch Web component foundation in `src/components/ui`. Open `/dev-settings#component-library` after signing in to inspect foundations, motion, page patterns, controls, states, tables, reordering, Markdown, and media. A sticky index or compact jump menu navigates the continuous catalog. Colors, typography, spacing, borders, and shadows update with the selected theme and mode. Examples stay mounted and use local state. Appearance and the library share the same theme and motion controls.
 
 ## Ownership and inventory
 
@@ -29,7 +29,7 @@ Forms/settings use SplitSection and FormActions. Do not constrain a long form to
 
 ## Theme and state
 
-Complete typed theme objects in `src/themes/presets` are the canonical appearance source. The compiler adapts colors, foregrounds, backgrounds, corners, border widths/styles, shadows, typography, density, selection, and motion into the semantic vocabulary registered by `src/app/theme.css`. Portal, Studio, Atelier, Blueprint, Arcade, Dusk, macOS / iOS, and Carbon each supply light/dark modes. Appearance and the component library provide scoped preview cards and real shared-control specimens. Selecting a theme applies its complete palette; light/dark mode and reduced motion remain independent controls. See [loadable themes](THEMING.md) for APIs, ownership, compatibility, and adding an object.
+Complete typed theme objects in `src/themes/presets` are the canonical appearance source. The compiler adapts colors, foregrounds, backgrounds, corners, border widths/styles, shadows, typography, density, selection, and motion into the semantic vocabulary registered by `src/app/theme.css`. Portal, Studio, Atelier, Blueprint, Arcade, Dusk, macOS / iOS, Carbon, and Warm Blue each supply light/dark modes. Appearance and the component library provide scoped preview cards and real shared-control specimens. Selecting a theme applies its complete palette; light/dark mode and reduced motion remain independent controls. See [loadable themes](THEMING.md) for APIs, ownership, compatibility, and adding an object.
 
 ProgressBar, ProgressRing, Slider, RangeSlider, NumberStepper, Meter, ActivityIndicator, and Skeleton fill the progress/value/loading families. Sliders support endpoint icons, ordered ranges, keyboard and touch, vertical layout, and an end-origin fill. All consume semantic tokens and expose configuration rather than owning persistence. The optional `ThemeDefinition.controls` extension controls their geometry and paint plus existing switch and segmented selection details. See [progress and value controls](VALUE_CONTROLS.md) for usage and accessibility contracts; the library's **Progress And Value Controls** section demonstrates their states.
 

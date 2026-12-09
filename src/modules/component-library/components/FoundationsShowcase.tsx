@@ -1,194 +1,70 @@
+import type { ReactNode } from 'react';
+
 import { UiIcon, type IconName } from '@/components/ui';
-import { strings } from '@/strings';
+import { useThemePreference } from '@/providers/ThemePreferenceProvider';
+import { developerCatalogStrings as copy, strings } from '@/strings';
+import { getTheme } from '@/themes';
 
-import { ShowcaseSection } from './ShowcaseSection';
+import { BorderTokens } from './tokens/BorderTokens';
+import { ColorTokens } from './tokens/ColorTokens';
+import { ShadowTokens } from './tokens/ShadowTokens';
+import { SpacingTokens } from './tokens/SpacingTokens';
+import { TypographyTokens } from './tokens/TypographyTokens';
+import { tokenSections } from '../lib/tokenSections';
 
-const copy = strings.componentLibrary;
-const colors = [
-  { label: copy.colorLabels.primary, token: '--color-accent' },
-  { label: copy.colorLabels.softGreen, token: '--color-bg-brand-primary' },
-  { label: copy.colorLabels.surface, token: '--color-bg-primary' },
-  { label: copy.colorLabels.border, token: '--color-border-secondary' },
-  { label: copy.colorLabels.text, token: '--color-text-primary' },
-  { label: copy.colorLabels.muted, token: '--color-text-tertiary' },
-  { label: copy.colorLabels.success, token: '--color-success' },
-  { label: copy.colorLabels.warning, token: '--color-warning' },
-  { label: copy.colorLabels.error, token: '--color-error' },
-];
-const corners = [
-  '--radius-none',
-  '--radius-sm',
-  '--radius-control',
-  '--radius-card',
-  '--radius-overlay',
-  '--dashboard-sidebar-radius',
-];
 const icons: IconName[] = ['home', 'box', 'tag', 'user', 'settings', 'search'];
 
 export function FoundationsShowcase() {
 
-  function renderColors() {
+  const { themeId, mode } = useThemePreference();
+  const theme = getTheme(themeId);
 
-    function renderColorSwatch({ label, token }: (typeof colors)[number]) {
+  function renderTokenSection(section: (typeof tokenSections)[keyof typeof tokenSections], children: ReactNode) {
 
-      return (
-        <div key={token} className="grid justify-items-start gap-2">
-          <span
-            aria-hidden="true"
-            className="size-10 rounded-full border-control border-secondary shadow-xs"
-            style={{ backgroundColor: `var(${token})` }}
-          />
-          <span className="text-xs text-secondary">{label}</span>
-        </div>
-      );
-
-    }
-
-    const colorSwatches = colors.map(renderColorSwatch);
-
+    const { id, title, description } = section;
     return (
-      <div className="grid gap-3">
-        <h5 className="m-0 text-sm font-medium text-primary">{copy.colors}</h5>
-        <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 xl:grid-cols-5 2xl:grid-cols-9">
-          {colorSwatches}
-        </div>
-        <p className="m-0 text-xs text-tertiary">{copy.accessibleGreenHint}</p>
-      </div>
-    );
-
-  }
-
-  function renderGeometry() {
-
-    function renderCorner(radius: string, index: number) {
-
-      return (
-        <div key={radius} className="grid justify-items-center gap-1">
-          <span
-            aria-hidden="true"
-            className="size-9 border-control border-secondary bg-secondary_subtle"
-            style={{ borderRadius: `var(${radius})` }}
-          />
-          <span className="text-xs text-secondary">
-            {copy.radiusLabels[index]}
-          </span>
-        </div>
-      );
-
-    }
-
-    const cornerSamples = corners.map(renderCorner);
-
-    function renderSpace(space: number) {
-
-      return (
-        <div key={space} className="grid justify-items-center gap-1">
-          <span
-            aria-hidden="true"
-            className="block rounded-sm bg-brand-secondary"
-            style={{
-              width: `calc(var(--spacing) * ${Math.max(space, 2)})`,
-              height: `calc(var(--spacing) * ${Math.max(space, 2)})`,
-            }}
-          />
-          <span className="text-xs text-tertiary">{space}</span>
-        </div>
-      );
-
-    }
-
-    const spacingSamples = [1, 2, 4, 6, 8, 12].map(renderSpace);
-
-    return (
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="grid content-start gap-3">
-          <h5 className="m-0 text-sm font-medium text-primary">
-            {copy.radius}
-          </h5>
-          <div className="flex flex-wrap gap-3">
-            {cornerSamples}
-          </div>
-        </div>
-        <div className="grid content-start gap-3">
-          <h5 className="m-0 text-sm font-medium text-primary">
-            {copy.spacing}
-          </h5>
-          <div className="flex min-h-16 flex-wrap items-end gap-3">
-            {spacingSamples}
-          </div>
-          <p className="m-0 text-xs text-tertiary">{copy.spacingHint}</p>
-        </div>
-      </div>
+      <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="grid min-w-0 gap-5 border-t-control border-secondary pt-6 sm:gap-6">
+        <header className="grid gap-1.5">
+          <h3 id={`${id}-title`} className="m-0 font-display text-xl font-semibold tracking-tight text-primary">{title}</h3>
+          <p className="m-0 text-sm text-secondary">{description}</p>
+        </header>
+        {children}
+      </section>
     );
 
   }
 
   function renderIcons() {
 
-    function renderIcon(icon: IconName) {
-
-      return (
-        <span
-          key={icon}
-          className="rounded-md border-control border-secondary p-1.5 text-secondary"
-        >
-          <UiIcon name={icon} />
-        </span>
-      );
-
-    }
-
-    const iconSamples = icons.map(renderIcon);
+    const samples = icons.map((icon) => (
+      <span key={icon} className="rounded-sm border-control border-secondary bg-primary p-2 text-secondary">
+        <UiIcon name={icon} />
+      </span>
+    ));
 
     return (
-      <div className="flex flex-wrap items-center gap-3 border-t border-secondary pt-4">
-        {iconSamples}
-        <p className="m-0 text-xs text-tertiary">{copy.iconsHint}</p>
-      </div>
-    );
-
-  }
-
-  function renderTypography() {
-
-    return (
-      <div>
-        <h5 className="m-0 text-sm font-medium text-primary">
-          {copy.typography}
-        </h5>
-        <p className="m-0 mt-1 text-xs text-tertiary">{copy.typographyHint}</p>
-      </div>
-    );
-
-  }
-
-  function renderMotion() {
-
-    return (
-      <div>
-        <h5 className="m-0 text-sm font-medium text-primary">{copy.motion}</h5>
-        <p className="m-0 mt-1 text-xs text-tertiary">{copy.motionHint}</p>
-        <p className="m-0 mt-1 text-xs text-tertiary">
-          {copy.reducedMotionHint}
-        </p>
+      <div className="grid gap-2.5 border-t-control border-secondary pt-6">
+        <h3 className="m-0 text-sm font-semibold text-primary">{copy.icons}</h3>
+        <div className="flex flex-wrap gap-2">{samples}</div>
+        <p className="m-0 text-xs text-secondary">{strings.componentLibrary.iconsHint}</p>
       </div>
     );
 
   }
 
   return (
-    <ShowcaseSection
-      id="foundations"
-      title={copy.foundations}
-      description={copy.foundationsHint}
-      icon="home"
-    >
-      {renderColors()}
-      {renderGeometry()}
+    <section id="foundations" tabIndex={-1} aria-labelledby="foundations-title" className="grid min-w-0 gap-8 sm:gap-10">
+      <header className="grid gap-2">
+        <h2 id="foundations-title" className="m-0 font-display text-3xl font-semibold tracking-tight text-primary">{copy.tokens}</h2>
+        <p className="m-0 max-w-[68ch] text-sm text-secondary">{copy.tokensHint}</p>
+      </header>
+      {renderTokenSection(tokenSections.colors, <ColorTokens theme={theme} mode={mode} />)}
+      {renderTokenSection(tokenSections.typography, <TypographyTokens type={theme.typography} />)}
+      {renderTokenSection(tokenSections.spacing, <SpacingTokens spacing={theme.spacing} />)}
+      {renderTokenSection(tokenSections.borders, <BorderTokens radius={theme.radius} border={theme.border[mode]} />)}
+      {renderTokenSection(tokenSections.shadows, <ShadowTokens shadow={theme.shadow[mode]} />)}
       {renderIcons()}
-      {renderTypography()}
-      {renderMotion()}
-    </ShowcaseSection>
+    </section>
   );
 
 }

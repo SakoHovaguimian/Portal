@@ -45,7 +45,7 @@ Committed tabs, filters, and paging create real browser history entries. The app
 
 ## Component foundation
 
-Open `/dev-settings#component-library` after signing in. Use the section index or search to jump to an example, then scroll through the complete library. Portal includes the LeafLaunch shared component foundation and editable HEX color picker, date-only calendars, disclosures, ratings/reactions/bookmarks, card carousels, mobile navigation and record layouts, animated segmented controls, steppers, persistent panels, Markdown editing, and media previews. Eight complete themes drive shared colors, corners, borders, shadows, typography, spacing, and motion throughout. See [loadable themes](docs/THEMING.md). Previews stay local. Read [UI system](docs/UI_SYSTEM.md) before extending a screen.
+Open `/dev-settings#component-library` after signing in. Use the sticky section index or compact jump menu to browse active theme tokens, search examples, and open runtime controls. Choose Warm Blue under Theme for warm neutrals, blue actions, and pill-shaped buttons. Portal includes the LeafLaunch shared component foundation and editable HEX color picker, date-only calendars, disclosures, ratings/reactions/bookmarks, card carousels, mobile navigation and record layouts, animated segmented controls, steppers, persistent panels, Markdown editing, and media previews. Nine complete themes drive shared colors, corners, borders, shadows, typography, spacing, and motion throughout. See [loadable themes](docs/THEMING.md). Previews stay local. Read [UI system](docs/UI_SYSTEM.md) before extending a screen.
 
 ## Live mode
 

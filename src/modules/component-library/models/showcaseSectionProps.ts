@@ -7,5 +7,6 @@ export interface ShowcaseSectionProps {
   title: string;
   description?: string;
   icon: IconName;
+  bare?: boolean;
   children: ReactNode;
 }

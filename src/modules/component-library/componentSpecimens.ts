@@ -1,5 +1,6 @@
 import {
   strings,
+  developerCatalogStrings,
   interactiveComponentStrings as interactive,
   portalUiStrings,
   componentExpansionStrings as added,
@@ -64,7 +65,7 @@ export const componentCategories = [
   'media',
 ] as const;
 
-export const componentSpecimens: readonly ComponentSpecimen[] = [
+export const componentReferences: readonly ComponentSpecimen[] = [
   {
     id: 'theme',
     title: strings.designSystem.theme,
@@ -76,13 +77,16 @@ export const componentSpecimens: readonly ComponentSpecimen[] = [
   },
   {
     id: 'foundations',
-    title: copy.foundations,
-    description: copy.foundationsHint,
+    title: developerCatalogStrings.tokens,
+    description: developerCatalogStrings.tokensHint,
     category: 'foundations',
     icon: 'layers',
     keywords: browser.keywords.foundations,
     Preview: FoundationsShowcase,
   },
+];
+
+export const componentSpecimens: readonly ComponentSpecimen[] = [
   {
     id: 'buttons',
     title: copy.buttons,

@@ -9,6 +9,7 @@ import { cupertinoTheme } from './presets/cupertino';
 import { duskTheme } from './presets/dusk';
 import { portalTheme } from './presets/portal';
 import { studioTheme } from './presets/studio';
+import { warmBlueTheme } from './presets/warmBlue';
 
 export const themesById = {
   portal: portalTheme,
@@ -19,6 +20,7 @@ export const themesById = {
   dusk: duskTheme,
   cupertino: cupertinoTheme,
   carbon: carbonTheme,
+  'warm-blue': warmBlueTheme,
 } satisfies Record<ThemeId, ThemeDefinition>;
 
 export const themeCatalog: readonly ThemeDefinition[] =

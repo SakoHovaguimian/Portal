@@ -10,6 +10,8 @@ Enabling Chat registers its demo handler, live adapter, and global and per-accou
 
 All new exported schemas live in `src/modules/chat/models`. The browser service validates both request and response models. The live adapter validates request shape and supported attachment bytes before forwarding. The authenticated proxy supplies origin/session/refresh behavior; credentials never enter chat models or components.
 
+The reaction picker sits in the message action row. When the latest message and its actions fit together, the scroll area reveals both. For longer messages it reveals the start of the body. Action buttons use the chat scroll area's viewport for focus and pointer interaction.
+
 ## Backend Contract
 
 The live backend must implement the following same-path, camelCase JSON contract. The module does not silently substitute demo content when endpoints are unavailable. Backend implementations must perform authorization independently on every operation; frontend checks are presentation only.

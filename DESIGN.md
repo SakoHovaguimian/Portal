@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Portal
-description: A readable operational workbench with eight loadable semantic theme objects and shared accessible controls.
+description: A readable operational workbench with nine loadable semantic theme objects and shared accessible controls.
 colors:
   surface: '#ffffff'
   background: '#f3f7f7'
@@ -67,7 +67,7 @@ Every protected page uses the same full-width outer content container and header
 
 The landing page uses a large, theme-derived type treatment and a split preview stage. The preview reproduces a representative queue with labeled sample data and carries the primary demo or workspace action beside it. Public articles use a feature story and a ruled article index. Sign-in and signup share an [auth layout](src/modules/auth/AuthLayout.tsx) with a project introduction and desktop photograph in one column and credentials in the other. Narrow screens place the brand header above the form. Demo actions sit below credential entry.
 
-Developer Settings uses one document for runtime controls and live component specimens. A searchable index jumps to five component groups and individual examples by fragment. All examples stay mounted, with document scrolling between them and local state retained across jumps. The old `/dev-settings/components` route and its category and component links remain supported. Use flat dividers to group specimen families and reserve panel surfaces for working controls.
+Developer Settings uses a continuous catalog for runtime controls, active theme tokens, and live component specimens. A sticky section index identifies the current section on wide screens. Compact screens use a jump menu. Search jumps to individual examples by fragment, with examples staying mounted so local state survives navigation. The old `/dev-settings/components` route and its category and component links remain supported. Flat dividers group specimen families, and panel surfaces contain working controls.
 
 ## Elevation & Depth
 

@@ -9,6 +9,7 @@ export const ThemeIdSchema = z.enum([
   'dusk',
   'cupertino',
   'carbon',
+  'warm-blue',
 ]);
 
 export type ThemeId = z.infer<typeof ThemeIdSchema>;
