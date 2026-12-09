@@ -1,29 +1,70 @@
 'use client';
 
+import { useId, useState } from 'react';
 import { Button, Dialog, DialogTrigger, Popover } from 'react-aria-components';
 
 import { cn } from '../lib/cn';
+import { useListMotion } from '../lib/useListMotion';
 import type { AvatarGroupProps } from '../models/avatarGroupProps';
 import { componentExpansionStrings as copy } from '@/strings';
 
 import { Avatar } from './Avatar';
+import styles from './AvatarGroup.module.css';
 
 export function AvatarGroup({
   label,
   items,
   max = 4,
   size = 'md',
+  overflow = 'popover',
+  expanded,
+  defaultExpanded = false,
+  onExpandedChange,
   className,
 }: AvatarGroupProps) {
 
+  const id = useId();
+  const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
+  const inlineOpen = overflow === 'inline' && (expanded ?? internalExpanded);
+  const listRef = useListMotion<HTMLDivElement>();
   const limit = Number.isFinite(max) ? Math.max(1, Math.floor(max)) : 4;
-  const visible = items.slice(0, limit);
+  const visible = inlineOpen ? items : items.slice(0, limit);
   const hidden = items.slice(limit);
+  const triggerClassName = cn('-ms-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-avatar outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand');
+  const countClass = cn(
+    'inline-flex items-center justify-center rounded-avatar bg-secondary text-xs font-semibold text-secondary ring-2 ring-primary',
+    size === 'sm' ? 'size-8' : size === 'lg' ? 'size-16' : 'size-11',
+  );
 
   function renderOverflow() {
 
     if (!(hidden.length > 0)) {
       return null;
+    }
+
+    if (overflow === 'inline') {
+
+      return (
+        <div data-motion-key="overflow">
+          <Button
+            aria-expanded={inlineOpen}
+            aria-controls={id}
+            aria-label={inlineOpen ? copy.avatar.showFewer : copy.avatar.showMore(hidden.length)}
+            className={triggerClassName}
+            onPress={() => {
+
+              if (expanded === undefined) { setInternalExpanded(!inlineOpen); }
+              onExpandedChange?.(!inlineOpen);
+
+            }}
+          >
+            <span className={countClass} aria-hidden="true">
+              {copy.avatar.overflow(inlineOpen ? -hidden.length : hidden.length)}
+            </span>
+          </Button>
+        </div>
+      );
+
     }
 
     function renderHiddenAvatar({ id, ...item }: (typeof hidden)[number]) {
@@ -45,18 +86,9 @@ export function AvatarGroup({
       <DialogTrigger>
         <Button
           aria-label={copy.avatar.showMore(hidden.length)}
-          className="-ms-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-avatar outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand"
+          className={triggerClassName}
         >
-          <span
-            className={cn(
-              'inline-flex items-center justify-center rounded-avatar bg-secondary text-xs font-semibold text-secondary ring-2 ring-primary',
-              size === 'sm'
-                ? 'size-8'
-                : size === 'lg'
-                  ? 'size-16'
-                  : 'size-11',
-            )}
-          >
+          <span className={countClass} aria-hidden="true">
             {copy.avatar.overflow(hidden.length)}
           </span>
         </Button>
@@ -81,12 +113,9 @@ export function AvatarGroup({
   function renderVisibleAvatar({ id, ...item }: (typeof visible)[number], index: number) {
 
     return (
-      <Avatar
-        key={id}
-        {...item}
-        size={size}
-        className={cn('ring-2 ring-primary', index > 0 && '-ms-2')}
-      />
+      <div key={id} data-motion-key={`avatar-${id}`} className={styles.item} title={item.name}>
+        <Avatar {...item} size={size} className={cn('ring-2 ring-primary', index > 0 && '-ms-2')} />
+      </div>
     );
 
   }
@@ -95,9 +124,11 @@ export function AvatarGroup({
 
   return (
     <div
+      ref={listRef}
+      id={id}
       role="group"
       aria-label={label}
-      className={cn('flex flex-wrap items-center gap-y-2', className)}
+      className={cn('relative flex flex-wrap items-center gap-y-2', className)}
     >
       {visibleAvatars}
       {renderOverflow()}

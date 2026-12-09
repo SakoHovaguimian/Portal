@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 
-import { Badge, Field, Radio, Select, SegmentedTabs } from '@/components/ui';
+import { Badge, Field, Radio, RadioGroup, Select, SegmentedTabs } from '@/components/ui';
 import { ThemeModeSchema, type ThemeMode } from '@/models/appearance';
 import { useMotionPreference } from '@/providers/MotionPreferenceProvider';
 import { useThemePreference } from '@/providers/ThemePreferenceProvider';
@@ -94,13 +94,13 @@ export function ThemeControls() {
     const themeChoices = themeCatalog.map(renderThemeChoice);
 
     return (
-      <div
+      <RadioGroup
         role="radiogroup"
         aria-label={copy.themeStudio.themeGroup}
         className={styles.choices}
       >
         {themeChoices}
-      </div>
+      </RadioGroup>
     );
 
   }

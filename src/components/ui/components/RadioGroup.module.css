@@ -1,0 +1,18 @@
+.group {
+  min-inline-size: 0;
+}
+
+.group :global(.ui-radio-dot) {
+  transition: none;
+}
+
+.group
+  :global(
+    .ui-choice-label[data-interacted] .ui-choice-frame:has(> .ui-radio:checked)
+  ),
+.group
+  :global(
+    .ui-choice-label[data-interacted] .ui-choice-frame:has(> .ui-radio:checked)
+  )::after {
+  animation: none;
+}

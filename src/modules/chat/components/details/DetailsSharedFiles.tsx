@@ -1,34 +1,39 @@
-import Image from 'next/image';
+'use client';
 
-import { Button, UiIcon } from '@/components/ui';
+import Image from 'next/image';
+import { useRef, useState } from 'react';
+
+import { Button, ImagePreview, UiIcon } from '@/components/ui';
 import { portalChatStrings as copy } from '@/strings';
 
 import type { ChatAttachment } from '../../models/chatAttachment';
 import type { DetailsSharedFilesProps } from '../../models/detailsSharedFilesProps';
+import { ChatAttachmentDownload } from '../ChatAttachmentDownload';
 
 export function DetailsSharedFiles({ attachments }: DetailsSharedFilesProps) {
 
   const images = attachments.filter((file) => file.mimeType.startsWith('image/'));
   const documents = attachments.filter((file) => !file.mimeType.startsWith('image/'));
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const imageHeading = useRef<HTMLHeadingElement>(null);
+  const activeIndex = images.findIndex((file) => file.id === activeId);
+  const active = images[activeIndex];
 
   function renderImage(file: ChatAttachment) {
 
     const url = `/api/backend/chat/attachments/${encodeURIComponent(file.id)}`;
     return (
       <div key={file.id} className="grid min-w-0 content-start gap-2">
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
+        <Button
+          variant="ghost"
+          onClick={() => setActiveId(file.id)}
           aria-label={copy.imagePreview(file.name)}
-          className="relative block aspect-square overflow-hidden rounded-control bg-secondary_subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="relative block aspect-square w-full overflow-hidden rounded-control bg-secondary_subtle p-0"
         >
-          <Image unoptimized src={url} alt={file.name} fill sizes="(max-width: 768px) 40vw, 200px" loading="lazy" className="object-cover" />
-        </a>
-        <p className="m-0 truncate text-xs font-medium text-secondary" title={file.name}>{file.name}</p>
-        <Button asChild variant="ghost" className="w-fit justify-start px-0 text-xs">
-          <a href={`${url}?download=1`} download={file.name}><UiIcon name="arrowUp" className="size-3 rotate-180" />{copy.download}</a>
+          <Image unoptimized src={url} alt={copy.decorativeAlt} fill sizes="(max-width: 768px) 40vw, 200px" loading="lazy" className="object-cover" />
         </Button>
+        <p className="m-0 truncate text-xs font-medium text-secondary" title={file.name}>{file.name}</p>
+        <ChatAttachmentDownload file={file} variant="ghost" className="w-fit text-xs" />
       </div>
     );
 
@@ -48,8 +53,32 @@ export function DetailsSharedFiles({ attachments }: DetailsSharedFilesProps) {
         </div>
         {file.mimeType.startsWith('audio/') && <audio controls preload="none" src={`${url}?download=1`} className="w-full min-w-0" aria-label={file.name} />}
         {file.mimeType.startsWith('video/') && <video controls preload="metadata" src={`${url}?download=1`} className="max-h-56 w-full rounded-control" aria-label={file.name} />}
-        <Button asChild variant="secondary" className="w-fit text-xs"><a href={`${url}?download=1`} download={file.name}>{copy.download}</a></Button>
+        <ChatAttachmentDownload file={file} className="w-fit text-xs" />
       </div>
+    );
+
+  }
+
+  function renderImageViewer() {
+
+    return (
+      <ImagePreview
+        image={active ? {
+          id: active.id,
+          title: active.name,
+          alt: active.name,
+          src: `/api/backend/chat/attachments/${encodeURIComponent(active.id)}`,
+          fallback: <UiIcon name="image" />,
+        } : null}
+        navigation={active ? {
+          index: activeIndex,
+          count: images.length,
+          onStep: (direction) => setActiveId(images[activeIndex + direction]?.id ?? active.id),
+        } : undefined}
+        fallbackFocus={imageHeading}
+        onClose={() => setActiveId(null)}
+        actions={active ? <ChatAttachmentDownload key={active.id} file={active} /> : undefined}
+      />
     );
 
   }
@@ -61,8 +90,9 @@ export function DetailsSharedFiles({ attachments }: DetailsSharedFilesProps) {
     <div className="grid min-w-0 gap-5">
       {imageRows.length > 0 && (
         <div className="grid gap-3">
-          <h4 className="m-0 text-xs font-medium text-tertiary">{copy.images}</h4>
+          <h4 ref={imageHeading} tabIndex={-1} className="m-0 text-xs font-medium text-tertiary">{copy.images}</h4>
           <div className="grid grid-cols-2 gap-3">{imageRows}</div>
+          {renderImageViewer()}
         </div>
       )}
       {documentRows.length > 0 && (

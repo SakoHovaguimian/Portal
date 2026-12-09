@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 
-import { Button, UiIcon } from '@/components/ui';
+import { UiIcon } from '@/components/ui';
 import { portalChatStrings as copy } from '@/strings';
 
 import type { ChatAttachment } from '../models/chatAttachment';
 import type { MessageAttachmentsProps } from '../models/messageAttachmentsProps';
+import { ChatAttachmentDownload } from './ChatAttachmentDownload';
 
 export function MessageAttachments({ attachments }: MessageAttachmentsProps) {
 
@@ -26,9 +27,7 @@ export function MessageAttachments({ attachments }: MessageAttachmentsProps) {
       <div className="flex min-w-0 items-center gap-2">
         <UiIcon name="file" className="size-4 shrink-0 text-tertiary"/>
         <span className="min-w-0 flex-1 truncate text-xs text-secondary">{file.name}</span>
-        <Button asChild variant="ghost" className="min-h-8 px-2 py-1 text-xs">
-          <a href={`${url}?download=1`} download={file.name}>{copy.download}</a>
-        </Button>
+        <ChatAttachmentDownload file={file} variant="ghost" className="text-xs" />
       </div>
 
     </div>);

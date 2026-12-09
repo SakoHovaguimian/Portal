@@ -1,0 +1,122 @@
+.root {
+  --ui-marquee-axis: to right;
+  --ui-marquee-direction: normal;
+  display: grid;
+  min-inline-size: 0;
+  justify-items: end;
+  gap: calc(var(--spacing) * 2);
+}
+
+.root:is([data-direction='right'], [data-direction='down']) {
+  --ui-marquee-direction: reverse;
+}
+
+.root:is([data-direction='up'], [data-direction='down']) {
+  --ui-marquee-axis: to bottom;
+}
+
+.viewport {
+  display: flex;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.viewport[data-fade] {
+  mask-image: linear-gradient(
+    var(--ui-marquee-axis),
+    transparent,
+    currentcolor 8%,
+    currentcolor 92%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: none;
+  min-inline-size: 100cqi;
+  gap: var(--ui-marquee-gap);
+  padding-inline: calc(var(--ui-marquee-gap) / 2);
+  animation: scroll-inline var(--ui-marquee-duration) linear infinite
+    var(--ui-marquee-direction);
+  direction: ltr;
+}
+
+.track > * {
+  flex: none;
+}
+
+.root:is([data-direction='up'], [data-direction='down']) .viewport {
+  flex-direction: column;
+  block-size: var(--ui-marquee-height, 12rem);
+}
+
+.root:is([data-direction='up'], [data-direction='down']) .track {
+  flex-direction: column;
+  min-block-size: 100%;
+  padding-inline: 0;
+  padding-block: calc(var(--ui-marquee-gap) / 2);
+  animation-name: scroll-block;
+}
+
+.root .viewport[data-paused] .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport[data-hover-pause]:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll-inline {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes scroll-block {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+:global(html[data-motion='reduced']) .root .viewport {
+  display: block;
+  block-size: auto;
+  mask-image: none;
+}
+
+:global(html[data-motion='reduced']) .root .track {
+  flex-wrap: wrap;
+  justify-content: start;
+  min-inline-size: 0;
+}
+
+:global(html[data-motion='reduced']) .root :is(.track[aria-hidden], .toggle) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .viewport {
+    display: block;
+    block-size: auto;
+    mask-image: none;
+  }
+
+  .root .track {
+    flex-wrap: wrap;
+    justify-content: start;
+    min-inline-size: 0;
+    animation: none;
+  }
+
+  .root :is(.track[aria-hidden], .toggle) {
+    display: none;
+  }
+}

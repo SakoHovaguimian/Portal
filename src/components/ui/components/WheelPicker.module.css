@@ -1,0 +1,74 @@
+.wheel {
+  --wheel-row-height: max(var(--control-height-lg), 2.75rem);
+  --wheel-depth: calc(var(--wheel-row-height) * 3.3);
+
+  position: relative;
+  height: calc(var(--wheel-row-height) * 5);
+  overflow: hidden;
+  cursor: grab;
+  perspective: 44rem;
+  touch-action: none;
+  user-select: none;
+}
+
+.wheel:active {
+  cursor: grabbing;
+}
+
+.wheel[aria-disabled='true'] {
+  cursor: not-allowed;
+  touch-action: auto;
+}
+
+.band {
+  position: absolute;
+  inset: 50% var(--spacing) auto;
+  height: var(--wheel-row-height);
+  translate: 0 -50%;
+  border: var(--border-width-control) var(--border-style-control)
+    var(--color-selection-border);
+  border-radius: var(--radius-control);
+  background: var(--color-selection-fill);
+  pointer-events: none;
+}
+
+.drum {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(-1 * var(--wheel-depth)));
+  transform-style: preserve-3d;
+}
+
+.row {
+  position: absolute;
+  inset: 50% calc(var(--spacing) * 2) auto;
+  height: var(--wheel-row-height);
+  overflow: hidden;
+  transform: translateY(-50%) rotateX(var(--wheel-angle))
+    translateZ(var(--wheel-depth));
+  color: var(--color-text-secondary);
+  opacity: var(--wheel-weight);
+  backface-visibility: hidden;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--wheel-row-height);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-current] {
+  color: var(--color-text-primary);
+  font-weight: 650;
+}
+
+.wheel[aria-disabled='true'] .row {
+  color: var(--color-text-disabled);
+}
+
+@media (forced-colors: active) {
+  .band {
+    border-color: Highlight;
+  }
+}

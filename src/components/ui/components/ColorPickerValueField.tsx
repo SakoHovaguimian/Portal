@@ -13,6 +13,7 @@ import { Input } from './Input';
 export function ColorPickerValueField({
   value,
   onDone,
+  allowOpacity,
 }: ColorPickerValueFieldProps) {
 
   const picker = useContext(ColorPickerStateContext);
@@ -30,7 +31,8 @@ export function ColorPickerValueField({
     setCopyFailed(false);
 
   }
-  const valid = /^#?[0-9a-fA-F]{6}$/.test(draft.trim());
+  const hexPattern = allowOpacity ? /^#?(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/ : /^#?[0-9a-fA-F]{6}$/;
+  const valid = hexPattern.test(draft.trim());
   const hex = '#' + draft.trim().replace(/^#/, '').toUpperCase();
   const invalid = blurred && !valid;
   const copy = portalUiStrings.colorInput;
@@ -71,7 +73,7 @@ export function ColorPickerValueField({
               const next = event.target.value;
               setDraft(next);
               setCopyFailed(false);
-              if (/^#?[0-9a-fA-F]{6}$/.test(next.trim())) {
+              if (hexPattern.test(next.trim())) {
 
                 picker?.setColor(
                   parseColor('#' + next.trim().replace(/^#/, '')),
@@ -107,7 +109,9 @@ export function ColorPickerValueField({
             : 'm-0 text-xs text-tertiary'
         }
       >
-        {invalid ? copy.invalidHexHint : copy.hexHint}
+        {invalid
+          ? allowOpacity ? copy.invalidHexAlphaHint : copy.invalidHexHint
+          : allowOpacity ? copy.hexAlphaHint : copy.hexHint}
       </p>
       <div role="status" className="text-xs text-secondary empty:hidden">
         {copyFailed

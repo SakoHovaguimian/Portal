@@ -33,7 +33,7 @@ export function InteractionsShowcase() {
   const [rating, setRating] = useState<number | null>(null);
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(() => copy.options.slice(0, 1));
   const [revision, setRevision] = useState(1);
   const [removed, setRemoved] = useState(false);
   const count = liked ? 13 : 12;
@@ -63,6 +63,7 @@ export function InteractionsShowcase() {
               clearLabel={copy.clear}
               selectAllLabel={copy.selectAll}
               selectionLabel={copy.selectionCount}
+              presentation="tokens"
               maxSelections={2}
               options={choiceOptions}
             />

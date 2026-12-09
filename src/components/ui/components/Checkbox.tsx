@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
+import { useObjectRef } from 'react-aria';
 
 import { cn } from '../lib/cn';
 import type { CheckboxProps } from '../models/checkboxProps';
@@ -11,12 +12,23 @@ export function Checkbox({
   label,
   description,
   className,
+  indeterminate,
   onChange,
+  ref,
   ...props
 }: CheckboxProps) {
 
   // Selection motion plays only after a person changes the value, never on mount.
   const [interacted, setInteracted] = useState(false);
+  const controlRef = useObjectRef(ref);
+
+  useLayoutEffect(() => {
+
+    const input = controlRef.current;
+    if (input && indeterminate !== undefined) { input.indeterminate = indeterminate; }
+
+  }, [controlRef, indeterminate]);
+
   return (
     <label
       data-interacted={interacted || undefined}
@@ -28,9 +40,12 @@ export function Checkbox({
       <span className="ui-choice-frame relative isolate inline-flex size-5 shrink-0">
         <input
           type="checkbox"
+          aria-checked={indeterminate ? 'mixed' : undefined}
+          ref={controlRef}
           className="ui-choice ui-checkbox m-0 size-5 cursor-pointer appearance-none rounded-(--ui-choice-radius) border-control border-control-border bg-primary checked:border-brand checked:bg-brand-solid indeterminate:border-brand indeterminate:bg-brand-solid focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand disabled:cursor-not-allowed"
           onChange={(event) => {
 
+            if (indeterminate !== undefined) { event.currentTarget.indeterminate = indeterminate; }
             setInteracted(true);
             onChange?.(event);
 

@@ -1,7 +1,8 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 
+import { animateStarRating } from '../lib/animateStarRating';
 import type { StarRatingProps } from '../models/starRatingProps';
 
 import styles from './StarRating.module.css';
@@ -23,6 +24,17 @@ export function StarRating({
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const preview = disabled ? value : (hovered ?? focused ?? value);
+  const choices = useRef<HTMLDivElement>(null);
+  const previousValue = useRef(value);
+
+  useLayoutEffect(() => {
+
+    const previous = previousValue.current;
+    previousValue.current = value;
+    if (disabled || previous === value || !choices.current) { return; }
+    return animateStarRating(choices.current, previous ?? 0, value ?? 0);
+
+  }, [disabled, value]);
 
   function renderRatingOption(option: number) {
 
@@ -31,7 +43,6 @@ export function StarRating({
         key={option}
         className={styles.choice}
         data-filled={option <= (preview ?? 0) || undefined}
-        data-selected={value === option || undefined}
         onPointerEnter={(event) => {
 
           if (!disabled && event.pointerType !== 'touch') { setHovered(option); }
@@ -74,7 +85,8 @@ export function StarRating({
           }}
         />
         <span className={styles.surface} aria-hidden="true">
-          <UiIcon name="star" className={styles.star} />
+          <UiIcon name="star" className={styles.star} data-rating-star="" />
+          <span className={styles.sparks} data-rating-sparks="" />
         </span>
       </label>
     );
@@ -95,6 +107,7 @@ export function StarRating({
       </legend>
       <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
         <div
+          ref={choices}
           className={styles.choices}
           onPointerLeave={() => setHovered(null)}
           onBlurCapture={(event) => {

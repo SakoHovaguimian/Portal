@@ -7,13 +7,23 @@ import {
   DropZone,
   FileInput,
   ImageMosaic,
+  type ImageMosaicItem,
   UiIcon,
 } from '@/components/ui';
-import { strings } from '@/strings';
+import { interactiveComponentStrings, strings } from '@/strings';
 
 import { ShowcaseSection } from './ShowcaseSection';
 
 const copy = strings.designSystem;
+const photoCopy = interactiveComponentStrings.gallery;
+const photoIds = ['alpine', 'ridge', 'forest'] as const;
+const photos: ImageMosaicItem[] = photoIds.map((id) => ({
+  id,
+  title: photoCopy[id],
+  alt: photoCopy[id],
+  src: `/component-library/${id}.webp`,
+  fallback: <UiIcon name="image" />,
+}));
 
 export function MediaShowcase() {
 
@@ -38,18 +48,7 @@ export function MediaShowcase() {
   function renderImagePreview() {
 
     return (
-      <ImageMosaic
-        label={copy.media}
-        items={[
-          {
-            id: 'portal-preview',
-            title: copy.imageTitle,
-            alt: copy.imageAlt,
-            src: '/portal-preview.svg',
-            fallback: <UiIcon name="layers" />,
-          },
-        ]}
-      />
+      <ImageMosaic label={copy.media} items={photos} />
     );
 
   }

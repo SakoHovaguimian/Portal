@@ -1,0 +1,26 @@
+.colorArea {
+  animation: reveal-color-area var(--motion-duration-enter)
+    var(--motion-ease-out) backwards;
+}
+
+@keyframes reveal-color-area {
+  from {
+    clip-path: inset(
+      0 calc(100% - 1.25rem) calc(100% - 1.25rem) 0 round var(--radius-control)
+    );
+  }
+
+  to {
+    clip-path: inset(0 round var(--radius-control));
+  }
+}
+
+:global(html[data-motion='reduced']) .colorArea {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colorArea {
+    animation: none;
+  }
+}

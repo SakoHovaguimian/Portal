@@ -1,0 +1,50 @@
+.task {
+  min-block-size: 2.75rem;
+}
+
+.task :global(.ui-checkbox) {
+  border-radius: 50%;
+}
+
+.label {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0 var(--border-width-control);
+  transition:
+    background-size var(--motion-duration-fast) var(--motion-ease-out),
+    color var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.label:dir(rtl) {
+  background-position: right center;
+}
+
+.task:has(input:checked) .label {
+  color: var(--color-text-tertiary);
+  background-size: 100% var(--border-width-control);
+  transition-duration:
+    var(--motion-duration-enter), var(--motion-duration-base);
+}
+
+.task:has(input:disabled) .label {
+  color: var(--color-text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task .label {
+    transition: none;
+  }
+}
+
+:global([data-motion='reduced']) .task .label {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  .task:has(input:checked) .label {
+    text-decoration-line: line-through;
+  }
+}

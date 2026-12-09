@@ -6,5 +6,9 @@ export interface AvatarGroupProps {
   items: readonly (AvatarProps & { id: string })[];
   max?: number;
   size?: ControlSize;
+  overflow?: 'popover' | 'inline';
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
   className?: string;
 }

@@ -1,0 +1,21 @@
+.highlight {
+  opacity: 0;
+  transition:
+    translate var(--motion-duration-fast) var(--motion-ease-out),
+    height var(--motion-duration-fast) var(--motion-ease-out),
+    opacity var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+.highlight[data-visible] {
+  opacity: 1;
+}
+
+:global(html[data-motion='reduced']) .highlight {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight {
+    transition: none;
+  }
+}

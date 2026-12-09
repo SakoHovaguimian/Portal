@@ -1,0 +1,18 @@
+.item {
+  position: relative;
+  display: flex;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .item > span {
+    transition: translate var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  .item:hover {
+    z-index: 1;
+  }
+
+  :global(html:not([data-motion='reduced'])) .item:hover > span {
+    translate: 0 calc(var(--spacing) * -1);
+  }
+}

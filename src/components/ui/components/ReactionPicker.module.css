@@ -1,0 +1,118 @@
+.trigger {
+  inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+}
+
+.popover {
+  --reaction-width: calc(var(--reaction-columns) * 5rem + 0.5rem);
+  inline-size: min(var(--reaction-width), calc(100vw - 1.5rem));
+  inline-size: min(var(--reaction-width), calc(100dvw - 1.5rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform-origin: center bottom;
+}
+
+.popover[data-placement='bottom'] {
+  transform-origin: center top;
+}
+
+.tray {
+  display: grid;
+  grid-template-columns: repeat(var(--reaction-columns), minmax(0, 1fr));
+  gap: 0.125rem;
+  padding: 0.25rem;
+}
+
+.choice {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  padding: 0.25rem 0.125rem;
+  border-radius: min(var(--radius-control), 0.75rem);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast)
+    var(--motion-ease-out);
+}
+
+.choiceContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: 0.25rem;
+}
+
+.choiceLabel {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-size: var(--text-xs);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.choice:not(:disabled):is(:hover, [data-pressed]),
+.choice[aria-pressed='true'] {
+  background: var(--color-selection-fill);
+  color: var(--color-fg-brand-primary);
+}
+
+.choice:focus-visible {
+  outline: var(--control-focus-outline-width) solid var(--color-border-brand);
+  outline-offset: -2px;
+}
+
+.choice:disabled {
+  color: var(--color-fg-disabled);
+  cursor: not-allowed;
+}
+
+.choice .glyph {
+  transition: transform var(--motion-duration-fast) var(--motion-ease-spring);
+}
+
+.choice:not(:disabled):is(:hover, :focus-visible) .glyph {
+  transform: translateY(-2px) scale(1.14);
+}
+
+.flight {
+  position: fixed;
+  z-index: 110;
+  pointer-events: none;
+  color: var(--color-fg-brand-primary);
+}
+
+.flight > .glyph {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice,
+  .choice .glyph {
+    transition: none;
+  }
+
+  .choice:not(:disabled):is(:hover, :focus-visible) .glyph {
+    transform: none;
+  }
+}
+
+:global(html[data-motion='reduced'])
+  .choice:not(:disabled):is(:hover, :focus-visible)
+  .glyph {
+  transform: none;
+}

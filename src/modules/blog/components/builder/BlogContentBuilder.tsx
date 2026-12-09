@@ -209,6 +209,7 @@ export function BlogContentBuilder({
     return (
       <ReorderableList
         variant="cards"
+        undo
         items={content}
         disabled={disabled}
         label={copy.contentLabel}

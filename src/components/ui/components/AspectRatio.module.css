@@ -1,0 +1,29 @@
+@property --ui-aspect-ratio {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.frame {
+  position: relative;
+  inline-size: 100%;
+  overflow: hidden;
+  aspect-ratio: var(--ui-aspect-ratio);
+}
+
+.frame[data-animated] {
+  transition: --ui-aspect-ratio var(--motion-duration-base)
+    var(--motion-ease-out);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  min-inline-size: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame[data-animated] {
+    transition: none;
+  }
+}

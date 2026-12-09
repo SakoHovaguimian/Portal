@@ -4,6 +4,9 @@ import {
   portalUiStrings,
   componentExpansionStrings as added,
   componentBrowserStrings as browser,
+  collectionMotionStrings as collectionMotion,
+  formMotionStrings as formMotion,
+  microInteractionStrings,
 } from '@/strings';
 
 import { AnimatedCounterShowcase } from './components/AnimatedCounterShowcase';
@@ -13,6 +16,7 @@ import { BulkSelectionShowcase } from './components/BulkSelectionShowcase';
 import { ButtonsShowcase } from './components/ButtonsShowcase';
 import { CardSwapShowcase } from './components/CardSwapShowcase';
 import { CardsShowcase } from './components/CardsShowcase';
+import { AspectRatioShowcase, MarqueeShowcase, PaginationShowcase } from './components/CollectionMotionShowcase';
 import { CollectionShowcase } from './components/CollectionShowcase';
 import { ComboboxShowcase } from './components/ComboboxShowcase';
 import { CreateMenuShowcase } from './components/CreateMenuShowcase';
@@ -20,11 +24,21 @@ import { DateRangeShowcase } from './components/DateRangeShowcase';
 import { EditingShowcase } from './components/EditingShowcase';
 import { EmptyStatesShowcase } from './components/EmptyStatesShowcase';
 import { FeedbackShowcase } from './components/FeedbackShowcase';
+import { PasswordRevealShowcase, WheelPickerShowcase } from './components/FormMotionShowcase';
 import { FoundationsShowcase } from './components/FoundationsShowcase';
 import { ImageCompareShowcase } from './components/ImageCompareShowcase';
 import { InputsShowcase } from './components/InputsShowcase';
 import { InteractionsShowcase } from './components/InteractionsShowcase';
 import { MediaShowcase } from './components/MediaShowcase';
+import {
+  AddToCartPreview,
+  ClapButtonPreview,
+  ConfettiPreview,
+  DownloadButtonPreview,
+  PollVotePreview,
+  ReactionPickerPreview,
+  TaskCheckPreview,
+} from './components/MicroInteractionsShowcase';
 import { MotionShowcase } from './components/MotionShowcase';
 import { OrbitCarouselShowcase } from './components/OrbitCarouselShowcase';
 import { PatternsShowcase } from './components/PatternsShowcase';
@@ -41,6 +55,7 @@ import { VoiceNoteShowcase } from './components/VoiceNoteShowcase';
 import type { ComponentSpecimen } from './models/componentSpecimen';
 
 const copy = strings.componentLibrary;
+const micro = microInteractionStrings.specimens;
 export const componentCategories = [
   'foundations',
   'inputs',
@@ -112,6 +127,24 @@ export const componentSpecimens: readonly ComponentSpecimen[] = [
     icon: 'check',
     keywords: browser.keywords.selection,
     Preview: SelectionShowcase,
+  },
+  {
+    id: 'password-reveal',
+    title: formMotion.password.title,
+    description: formMotion.password.description,
+    category: 'inputs',
+    icon: 'lock',
+    keywords: browser.keywords.passwordReveal,
+    Preview: PasswordRevealShowcase,
+  },
+  {
+    id: 'wheel-picker',
+    title: formMotion.wheel.title,
+    description: formMotion.wheel.description,
+    category: 'inputs',
+    icon: 'listBullet',
+    keywords: browser.keywords.wheelPicker,
+    Preview: WheelPickerShowcase,
   },
   {
     id: 'tiles',
@@ -231,6 +264,24 @@ export const componentSpecimens: readonly ComponentSpecimen[] = [
     Preview: AnimatedCounterShowcase,
   },
   {
+    id: 'pagination',
+    title: collectionMotion.pagination.title,
+    description: collectionMotion.pagination.description,
+    category: 'data',
+    icon: 'listNumbered',
+    keywords: browser.keywords.pagination,
+    Preview: PaginationShowcase,
+  },
+  {
+    id: 'marquee',
+    title: collectionMotion.marquee.title,
+    description: collectionMotion.marquee.description,
+    category: 'data',
+    icon: 'layers',
+    keywords: browser.keywords.marquee,
+    Preview: MarqueeShowcase,
+  },
+  {
     id: 'feedback',
     title: copy.feedback,
     description: copy.feedbackHint,
@@ -275,6 +326,64 @@ export const componentSpecimens: readonly ComponentSpecimen[] = [
     icon: 'image',
     keywords: browser.keywords.media,
     Preview: MediaShowcase,
+  },
+  {
+    id: 'add-to-cart',
+    ...micro.addToCart,
+    category: 'feedback',
+    icon: 'bag',
+    Preview: AddToCartPreview,
+  },
+  {
+    id: 'clap-button',
+    ...micro.clap,
+    category: 'feedback',
+    icon: 'heart',
+    Preview: ClapButtonPreview,
+  },
+  {
+    id: 'confetti',
+    ...micro.confetti,
+    category: 'feedback',
+    icon: 'sparkles',
+    Preview: ConfettiPreview,
+  },
+  {
+    id: 'download-button',
+    ...micro.download,
+    category: 'feedback',
+    icon: 'arrowDown',
+    Preview: DownloadButtonPreview,
+  },
+  {
+    id: 'poll-vote',
+    ...micro.poll,
+    category: 'feedback',
+    icon: 'chart',
+    Preview: PollVotePreview,
+  },
+  {
+    id: 'reaction-picker',
+    ...micro.reaction,
+    category: 'feedback',
+    icon: 'smile',
+    Preview: ReactionPickerPreview,
+  },
+  {
+    id: 'task-check',
+    ...micro.task,
+    category: 'feedback',
+    icon: 'checklist',
+    Preview: TaskCheckPreview,
+  },
+  {
+    id: 'aspect-ratio',
+    title: collectionMotion.aspect.title,
+    description: collectionMotion.aspect.description,
+    category: 'media',
+    icon: 'image',
+    keywords: browser.keywords.aspectRatio,
+    Preview: AspectRatioShowcase,
   },
   {
     id: 'uploads',

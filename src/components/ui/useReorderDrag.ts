@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
+
+import { animateMotion, motionDuration } from './lib/motionPreferences';
 
 // Keep the actual list order untouched until drop, with a live visual insertion gap.
 export function useReorderDrag(
@@ -12,18 +14,45 @@ export function useReorderDrag(
   const pointer = useRef<{ id: string; y: number; scroll: number } | null>(
     null,
   );
+  const settling = useRef<Map<HTMLElement, number> | null>(null);
   const [drag, setDrag] = useState<{
     id: string;
     target: string;
     offset: number;
   }>();
 
-  function cancel() {
+  const cancel = useCallback(() => {
 
+    if (pointer.current) {
+
+      const rows = Array.from(list.current?.querySelectorAll<HTMLElement>(':scope > [data-motion-key]') ?? []);
+      settling.current = new Map(rows.map((row) => [row, row.getBoundingClientRect().top]));
+
+    }
     pointer.current = null;
     setDrag(undefined);
 
-  }
+  }, [list]);
+
+  useLayoutEffect(() => {
+
+    if (drag || !settling.current) { return; }
+    const rows = settling.current;
+    settling.current = null;
+    const duration = motionDuration('--motion-duration-base');
+    const node = list.current;
+    if (!node || !duration) { return; }
+    const easing = getComputedStyle(node).getPropertyValue('--motion-ease-out').trim();
+    for (const [row, top] of rows) {
+
+      if (!node.contains(row)) { continue; }
+      const difference = top - row.getBoundingClientRect().top;
+      if (!difference) { continue; }
+      animateMotion(row, [{ transform: `translateY(${difference}px)` }, { transform: 'none' }], { duration, easing });
+
+    }
+
+  }, [drag, list]);
 
   useEffect(() => {
 
@@ -36,7 +65,7 @@ export function useReorderDrag(
     const cleanup = () => window.removeEventListener('keydown', escape);
     return cleanup;
 
-  }, []);
+  }, [cancel]);
 
   function start(id: string, y: number) {
 
@@ -81,10 +110,10 @@ export function useReorderDrag(
   function drop(y: number) {
 
     const result = locate(y);
-    if (result) {
+    cancel();
+    if (result && result.id !== result.target) {
       onMove(result.id, result.target);
     }
-    cancel();
 
   }
 
@@ -96,8 +125,14 @@ export function useReorderDrag(
     const from = rows.findIndex((row) => row.id === drag.id);
     const to = rows.findIndex((row) => row.id === drag.target);
     const index = rows.findIndex((row) => row.id === id);
-    if (from < index && index <= to) { return -rows[from].height; }
-    if (to <= index && index < from) { return rows[from].height; }
+    if (from < index && index <= to) { return rows[from].top - rows[from + 1].top; }
+    if (to <= index && index < from) {
+
+      const previous = rows[from - 1];
+      const gap = rows[from].top - previous.top - previous.height;
+      return rows[from].height + gap;
+
+    }
     return 0;
 
   }

@@ -34,7 +34,12 @@ function MosaicTile({
         className="ui-image-mosaic-tile group relative block w-full cursor-pointer overflow-hidden rounded-card border-control border-secondary bg-secondary_subtle outline-none transition duration-(--motion-duration-base) hover:border-brand hover:shadow-(--shadow-overlay) focus-visible:ring-4 focus-visible:ring-brand active:scale-(--motion-button-press-scale) disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none"
         disabled={disabled}
         aria-label={strings.mediaEditor.preview(item.title)}
-        onClick={onPreview}
+        onClick={(event) => {
+
+          event.currentTarget.focus({ preventScroll: true });
+          onPreview();
+
+        }}
       >
         {item.src && failedSrc !== item.src ? (
           <Image
@@ -70,6 +75,13 @@ export function ImageMosaic<T extends ImageMosaicItem>({
   const list = useRef<HTMLOListElement>(null);
   const selectedIndex = items.findIndex((item) => item.id === selectedId);
   const selected = items[selectedIndex];
+
+  function step(direction: -1 | 1) {
+
+    const next = items[selectedIndex + direction];
+    if (next) { setSelectedId(next.id); }
+
+  }
 
   function renderMosaicTile(item: T, index: number) {
 
@@ -112,6 +124,7 @@ export function ImageMosaic<T extends ImageMosaicItem>({
         open={previewOpen}
         onClose={() => setPreviewOpen(false)}
         fallbackFocus={list}
+        navigation={{ index: selectedIndex, count: items.length, onStep: step }}
         details={
           selected ? renderDetails?.(selected, selectedIndex) : undefined
         }

@@ -14,6 +14,7 @@ import {
   Message,
   Page,
   PageHeader,
+  playConfetti,
   QueryBoundary,
   Stepper,
   type StepperStep,
@@ -91,7 +92,7 @@ function OnboardingForm({
     (item) => item.key === progress.currentStep,
   );
 
-  async function save() {
+  async function save(submitter: HTMLElement | null) {
 
     if (mutation.isPending) { return; }
     setValidation(null);
@@ -135,6 +136,7 @@ function OnboardingForm({
       }
       if (savedProgress.completedAt) {
 
+        playConfetti(submitter?.isConnected ? submitter : undefined);
         router.replace(resolveOnboardingRedirect(routing, redirectTo));
         router.refresh();
         return;
@@ -364,7 +366,8 @@ function OnboardingForm({
         onSubmit={(event) => {
 
           event.preventDefault();
-          void save();
+          const submitter = (event.nativeEvent as SubmitEvent).submitter;
+          void save(submitter instanceof HTMLElement ? submitter : null);
 
         }}
       >

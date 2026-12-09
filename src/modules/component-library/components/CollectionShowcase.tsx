@@ -67,6 +67,7 @@ export function CollectionShowcase() {
       <ReorderableList
         items={items}
         disabled={false}
+        undo
         label={copy.reorder}
         handleLabel={(item) => strings.designSystem.reorderHandle(item.name)}
         upLabel={(item) => copy.reorderUp(item.name)}

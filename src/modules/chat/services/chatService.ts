@@ -1,15 +1,28 @@
-import type { ApiClientInterface } from '@/services/api/apiClientInterface';
+import type { BrowserApiClient } from '@/services/api/browserApiClient';
 
+import type { ChatAttachment } from '../models/chatAttachment';
 import { ChatConversationSchema, ChatConversationInputSchema, ChatConversationUpdateSchema, type ChatConversationInput, type ChatConversationUpdate } from '../models/chatConversation';
 import { ChatMessageSchema } from '../models/chatMessage';
 import { ChatMessageInputSchema } from '../models/chatMessageInput';
 import { ChatPersonSchema } from '../models/chatPerson';
 import type { ChatReactionEmoji } from '../models/chatReaction';
 import { ConversationMessageSchema, ConversationMessageInputSchema, ConversationMessageUpdateSchema, type ConversationMessageInput } from '../models/conversationMessage';
+import { readAttachmentDownload } from './readAttachmentDownload';
 
 export class ChatService {
 
-  constructor(private readonly api: ApiClientInterface) { }
+  constructor(private readonly api: Pick<BrowserApiClient, 'request' | 'requestFile'>) {}
+
+  // **************************************
+  // MARK: - DOWNLOAD CHAT ATTACHMENT
+  // **************************************
+
+  async downloadAttachment(file: ChatAttachment, report: (progress: number) => void, signal: AbortSignal) {
+
+    const response = await this.api.requestFile(`/chat/attachments/${encodeURIComponent(file.id)}?download=1`, signal);
+    return readAttachmentDownload(response, file, report, signal);
+
+  }
 
   // **************************************
   // MARK: - LIST CHAT MESSAGES

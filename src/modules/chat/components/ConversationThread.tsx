@@ -3,11 +3,13 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { Button, Field, IconButton, InitialsAvatar, Input, Modal, TextArea, UiIcon } from '@/components/ui';
+import { AvatarGroup, Button, Field, IconButton, InitialsAvatar, Input, Modal, TextArea, UiIcon } from '@/components/ui';
 import { cn } from '@/components/ui/lib/cn';
 import { useListMotion } from '@/components/ui/lib/useListMotion';
 import { useServiceContainer } from '@/providers/AppProviders';
 import { portalChatStrings as copy } from '@/strings';
+
+import styles from '../ChatScreen.module.css';
 
 import { ChatComposer } from './ChatComposer';
 import { MessageRow } from './MessageRow';
@@ -60,12 +62,18 @@ export function ConversationThread({ conversation, messages: serverMessages, act
 
     function revealLatestMessage() {
 
-      const body = log.querySelector('li:last-child [data-chat-message-body]');
+      const latest = log.querySelector('li:last-child');
+      const body = latest?.querySelector('[data-chat-message-body]');
+      const actions = latest?.querySelector('[data-chat-message-actions]');
+      const viewport = log.getBoundingClientRect();
       const bottom = log.scrollHeight - log.clientHeight;
       const bodyStart = body
-        ? body.getBoundingClientRect().top - log.getBoundingClientRect().top + log.scrollTop - 8
+        ? body.getBoundingClientRect().top - viewport.top + log.scrollTop - 8
         : bottom;
-      log.scrollTop = Math.max(0, Math.min(bottom, bodyStart));
+      const actionsEnd = actions
+        ? actions.getBoundingClientRect().bottom - viewport.bottom + log.scrollTop + 8
+        : bottom;
+      log.scrollTop = Math.max(0, Math.min(bottom, bodyStart, actionsEnd));
       automaticOffset = log.scrollTop;
 
     }
@@ -207,9 +215,11 @@ export function ConversationThread({ conversation, messages: serverMessages, act
     return (
       <header className="flex min-w-0 items-center gap-2 px-3 py-2 max-[23rem]:gap-1 max-[23rem]:px-1.5 sm:gap-3 sm:px-5">
         <Button variant="ghost" className="px-2 lg:hidden" aria-label={copy.back} onClick={onBack}><UiIcon name="chevronLeft"/></Button>
-        <span className="max-[25rem]:hidden">
-          <InitialsAvatar name={conversation.name} />
-        </span>
+        <div className="max-[25rem]:hidden">
+          {conversation.kind === 'group' ? (
+            <AvatarGroup label={copy.members} items={conversation.members} size="sm" max={2} />
+          ) : <InitialsAvatar name={conversation.name} />}
+        </div>
         <div className="min-w-0 flex-1">
           <h2 className="m-0 line-clamp-2 text-base font-semibold tracking-tight wrap-anywhere sm:truncate">{conversation.name}</h2>
           <p className="m-0 text-xs text-tertiary">{conversation.kind === 'group' ? copy.membersCount(conversation.members.length) : copy.direct}</p>
@@ -254,7 +264,7 @@ export function ConversationThread({ conversation, messages: serverMessages, act
   function renderMessageLog() {
 
     return (
-      <div ref={scroll} role="log" aria-label={copy.title} aria-busy={loading} tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-5 outline-none focus-visible:ring-2 focus-visible:ring-brand">
+      <div ref={scroll} role="log" aria-label={copy.title} aria-busy={loading} tabIndex={0} className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain py-5 outline-none focus-visible:ring-2 focus-visible:ring-brand', styles.threadLog)}>
 
         {loading && <p role="status" className="px-6 py-10 text-center text-sm text-tertiary">{copy.loading}</p>}
 

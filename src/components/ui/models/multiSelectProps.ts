@@ -12,6 +12,7 @@ export interface MultiSelectProps<Value extends string> {
   disabled?: boolean;
   selectAllLabel?: string;
   maxSelections?: number;
+  presentation?: 'summary' | 'tokens';
   id?: string;
   ref?: Ref<HTMLButtonElement>;
   'aria-labelledby'?: string;

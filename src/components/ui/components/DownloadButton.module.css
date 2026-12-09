@@ -1,0 +1,173 @@
+.root {
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.25rem;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+
+.button {
+  max-inline-size: 100%;
+}
+
+.sizer,
+.label,
+.fill,
+.complete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+.textSizer {
+  display: grid;
+}
+
+.textSizer > span {
+  grid-area: 1 / 1;
+}
+
+.label,
+.fill,
+.complete {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.label,
+.fill {
+  padding: inherit;
+}
+
+.fill {
+  display: none;
+  background: var(--color-bg-brand-solid);
+  color: var(--color-text-primary_on-brand);
+  clip-path: inset(
+    0 calc(100% - var(--download-progress, 0%)) 0 0 round var(--radius-button)
+  );
+  transition: clip-path var(--motion-duration-base) var(--motion-ease-out);
+}
+
+.fill:dir(rtl) {
+  clip-path: inset(
+    0 0 0 calc(100% - var(--download-progress, 0%)) round var(--radius-button)
+  );
+}
+
+.button[data-phase='pending'] .fill,
+.button[data-phase='complete'] .fill {
+  display: inline-flex;
+}
+
+.button[data-phase='pending'] {
+  cursor: progress;
+}
+
+.button[data-indeterminate='true'] .fill {
+  animation: pending-fill calc(5 * var(--motion-duration-enter))
+    var(--motion-ease-out) infinite;
+}
+
+.complete {
+  display: none;
+}
+
+.button[data-phase='complete'] {
+  background: transparent;
+  box-shadow: none;
+  --tw-ring-color: transparent;
+}
+
+.button[data-phase='complete'] .label,
+.button[data-phase='complete'] .fill {
+  display: none;
+}
+
+.button[data-phase='complete'] .complete {
+  display: inline-flex;
+  inline-size: 100%;
+  margin-inline: auto;
+  border-radius: var(--radius-button);
+  background: var(--color-bg-success-solid);
+  color: var(--color-text-primary_on-brand);
+  animation: collapse var(--motion-duration-enter) var(--motion-ease-out) both;
+}
+
+.button[data-phase='complete'] .complete > svg {
+  animation: confirm var(--motion-duration-celebration) var(--motion-ease-out);
+}
+
+@keyframes pending-fill {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-button));
+  }
+
+  50% {
+    clip-path: inset(0 40% 0 30% round var(--radius-button));
+  }
+
+  to {
+    clip-path: inset(0 0 0 100% round var(--radius-button));
+  }
+}
+
+@keyframes collapse {
+  to {
+    inline-size: var(--control-height-md);
+  }
+}
+
+@keyframes confirm {
+  0%,
+  28% {
+    scale: 0.65;
+    opacity: 0;
+  }
+
+  70% {
+    scale: 1.14;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .button[data-indeterminate='true'] .fill,
+  .button[data-phase='complete'] .complete,
+  .button[data-phase='complete'] .complete > svg {
+    animation: none;
+    transition: none;
+  }
+
+  .button[data-phase='complete'] .complete {
+    inline-size: var(--control-height-md);
+  }
+}
+
+:global([data-motion='reduced']) .fill,
+:global([data-motion='reduced']) .button[data-indeterminate='true'] .fill,
+:global([data-motion='reduced']) .button[data-phase='complete'] .complete,
+:global([data-motion='reduced'])
+  .button[data-phase='complete']
+  .complete
+  > svg {
+  animation: none;
+  transition: none;
+}
+
+:global([data-motion='reduced']) .button[data-phase='complete'] .complete {
+  inline-size: var(--control-height-md);
+}

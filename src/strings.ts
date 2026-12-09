@@ -273,7 +273,7 @@ export const strings = {
         carbon: {
           name: 'Carbon',
           description:
-            'Neutral surfaces, jade accents, and generously rounded controls and cards.',
+            'Near-black surfaces in dark mode, jade accents, and generously rounded controls.',
         },
       },
     },
@@ -667,6 +667,11 @@ export const strings = {
   },
   mediaEditor: {
     preview: (name: string) => `Preview ${name}`,
+    previousImage: 'Previous Image',
+    nextImage: 'Next Image',
+    zoomIn: 'Zoom In',
+    zoomOut: 'Zoom Out',
+    imagePosition: (position: number, count: number) => `${position} Of ${count}`,
     imageDetailsDescription: 'View the full image and its details.',
     previewFailedHint:
       'This image cannot be previewed. Remove it and choose a valid image file.',
@@ -1355,7 +1360,14 @@ export const strings = {
       choose: 'Choose Color',
       saturationBrightness: 'Saturation & Brightness',
       hue: 'Hue',
+      opacity: 'Opacity',
+      presetColors: 'Preset Colors',
       done: 'Done',
+    },
+    reorderableList: {
+      undo: 'Undo',
+      movedMessage: (position: number, total: number) =>
+        `Moved to position ${position} of ${total}.`,
     },
 
     // Errors And Browser Services
@@ -1798,6 +1810,7 @@ export const portalChatStrings = {
   muteHint: 'Choose whether this conversation sends you notifications.',
   archiveHint: 'Move this conversation out of your inbox. You can restore it anytime.',
   imagePreview: (name: string) => `Preview ${name}`,
+  decorativeAlt: '',
   emoji: { like: '👍' as const, celebrate: '🎉' as const, heart: '❤️' as const },
   title: 'Messages',
   description: 'A little closer to the people you work with.',
@@ -2498,6 +2511,8 @@ export const portalUiStrings = {
     done: 'Done',
     invalidHexHint: 'Enter a six-digit HEX color.',
     hexHint: 'Use six hexadecimal digits, with or without #.',
+    hexAlphaHint: 'Use six hexadecimal digits for color or eight to include opacity, with or without #.',
+    invalidHexAlphaHint: 'Enter a six- or eight-digit HEX color.',
     copied: 'Color Copied',
     copyFailedHint:
       'The color could not be copied. Select and copy the value manually.',
@@ -2580,8 +2595,9 @@ export const componentExpansionStrings = {
     fallback: '?',
     statuses: { online: 'Online', offline: 'Offline', busy: 'Busy' },
     withStatus: (name: string, status: string) => `${name}, ${status}`,
-    overflow: (count: number) => `+${count}`,
+    overflow: (count: number) => count < 0 ? String(count) : `+${count}`,
     showMore: (count: number) => `Show ${count} More People`,
+    showFewer: 'Show Fewer People',
     overflowNames: (names: string[]) => names.join(', '),
   },
   upload: {
@@ -2724,6 +2740,106 @@ export const componentExpansionStrings = {
   },
 };
 
+export const formMotionStrings = {
+  multiSelect: {
+    search: (label: string) => `Search ${label}`,
+    empty: 'No Matching Options',
+    remove: (label: string) => `Remove ${label}`,
+  },
+  wheel: {
+    title: 'Wheel Picker',
+    description: 'Scroll, drag, or use the arrow keys to choose a value.',
+    label: 'Minutes',
+  },
+  password: {
+    title: 'Password Reveal',
+    description: 'Toggle visibility while keeping your place in the field.',
+    sample: 'Portal Preview 24',
+  },
+  checkbox: { mixed: 'Some Selected' },
+};
+
+export const microInteractionStrings = {
+  addToCart: {
+    label: 'Add To Cart',
+    quantityLabel: 'Cart Quantity',
+    decreaseLabel: 'Decrease Quantity',
+    increaseLabel: 'Increase Quantity',
+  },
+  clap: {
+    label: 'Clap',
+    limitStatus: 'Clap Limit Reached',
+    streakLabel: (count: number) => `+${count}`,
+    countLabel: (count: number) => `${count} ${count === 1 ? 'Clap' : 'Claps'}`,
+  },
+  download: {
+    label: 'Download',
+    pendingLabel: 'Downloading',
+    completeLabel: 'Downloaded',
+    progressLabel: 'Download Progress',
+    errorMessage: 'The download could not be completed.',
+  },
+  poll: {
+    votesLabel: (count: number) => `${count} ${count === 1 ? 'Vote' : 'Votes'}`,
+    percentageLabel: (percentage: number) => `${percentage}%`,
+    percentageSuffixData: '%',
+    selectionSummary: (label: string, percentage: string) => `${label}, ${percentage}`,
+  },
+  reaction: {
+    label: 'Add Reaction',
+    selectedLabel: (reaction: string) => `Reacted With ${reaction}`,
+  },
+  specimens: {
+    addToCart: { title: 'Add To Cart', description: 'Add an item, then adjust its quantity in place.', keywords: 'cart quantity add commerce stepper' },
+    clap: { title: 'Clap Button', description: 'Tap repeatedly to build a clap streak.', keywords: 'clap applause count feedback' },
+    confetti: { title: 'Confetti', description: 'Celebrate a completed action with a brief burst.', keywords: 'confetti celebration completion particles' },
+    download: { title: 'Download Button', description: 'Follow download progress and confirmation in one control.', keywords: 'download progress file artifact' },
+    poll: { title: 'Poll Vote', description: 'Choose an option to reveal the results.', keywords: 'poll vote results percentages' },
+    reaction: { title: 'Reaction Picker', description: 'Open a compact tray and choose a reaction.', keywords: 'reaction picker emoji chat' },
+    task: { title: 'Task Check', description: 'Mark a task complete with a check and strike-through.', keywords: 'task check complete checklist' },
+  },
+  showcase: {
+    celebrateLabel: 'Celebrate',
+    celebrationStatus: 'Celebration Complete',
+    pollQuestion: 'What Should We Share Next?',
+    pollOptions: { first: 'Design Notes', second: 'Release Updates', third: 'How-To Guides' },
+    taskLabel: 'Review The Release Notes',
+    taskDescription: 'Mark this sample task complete.',
+    downloadFileNameData: 'portal-preview.txt',
+    downloadFileData: 'This sample file was generated by the Portal Component Library.',
+  },
+};
+
+export const collectionMotionStrings = {
+  colorSelector: {
+    title: 'Color Selector',
+    description: 'Choose a named swatch and follow the selection indicator.',
+  },
+  aspect: {
+    title: 'Aspect Ratio',
+    description: 'Change the frame shape while the image keeps its cover crop.',
+    landscapeLabel: 'Landscape',
+    squareLabel: 'Square',
+    portraitLabel: 'Portrait',
+    mountainAlt: 'A mountain ridge under a cloudy sky.',
+  },
+  pagination: {
+    title: 'Pagination',
+    description: 'Move through a numbered collection or use the gaps to jump ahead or back.',
+    pageLabel: (page: number) => `Page ${page}`,
+    positionLabel: (page: number, total: number) => `Page ${page} Of ${total}`,
+    jumpBackLabel: (count: number) => `Jump Back ${count} Pages`,
+    jumpForwardLabel: (count: number) => `Jump Forward ${count} Pages`,
+  },
+  marquee: {
+    title: 'Marquee',
+    description: 'Loop a static collection with pause and reduced-motion support.',
+    pauseAction: 'Pause Scrolling',
+    resumeAction: 'Resume Scrolling',
+    examples: ['Announcements', 'Release Notes', 'Community', 'Design System', 'Workspace Updates', 'Roadmap'],
+  },
+};
+
 export const componentBrowserStrings = {
   title: 'Component Library',
   description: 'Browse and try components using local sample data.',
@@ -2764,21 +2880,26 @@ export const componentBrowserStrings = {
     foundations: 'icons typography colors tokens avatar',
     motion: 'animation transition reduced',
     patterns: 'page header breadcrumb directory pagination',
+    pagination: 'pagination page numbers jump navigation',
+    marquee: 'marquee ticker scroll loop pause',
+    aspectRatio: 'aspect ratio media crop landscape square portrait',
     buttons: 'button icon action cta',
     inputs: 'input password textarea field money color timezone address',
     values:
       'slider range number stepper progress meter activity skeleton loading',
     interactions: 'date accordion rating star reaction bookmark carousel',
     selection: 'checkbox radio switch select dropdown',
+    wheelPicker: 'wheel picker scroll drag numeric choice',
+    passwordReveal: 'password reveal show hide visibility',
     tiles: 'radio card chip selection',
     cards: 'card metric quick actions',
     sections: 'form section actions',
     feedback: 'message badge tooltip popover modal alert sheet toast',
     empty: 'empty error recovery loading',
     table: 'table columns sorting records',
-    collections: 'list reorder drag stepper tabs',
-    editing: 'markdown editor assistant chat draft',
-    media: 'image mosaic preview media file',
+    collections: 'list reorder sortable stack drag undo stepper tabs',
+    editing: 'markdown editor assistant chat draft color selector picker hex opacity dropdown menu submenu',
+    media: 'image mosaic viewer gallery zoom swipe preview media file',
     avatars: 'avatar group person profile initials presence',
     uploads: 'upload file list attachment dropzone progress retry cancel',
     combobox: 'combobox autocomplete search async options',

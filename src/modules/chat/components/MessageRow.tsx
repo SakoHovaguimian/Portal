@@ -42,6 +42,32 @@ export function MessageRow({ message, reply, own, read, userId, busy, failed, on
 
   }, [reactionRevision]);
   const reactions = message.reactions.map((reaction) => <Button key={reaction.emoji} variant="secondary" className="min-h-8 px-2 py-1 text-xs" aria-pressed={reaction.userIds.includes(userId)} aria-label={copy.reactionLabel(reaction.emoji, reaction.userIds.length)} onClick={() => onReact(reaction.emoji)}>{copy.reactionLabel(reaction.emoji, reaction.userIds.length)}</Button>);
+
+  function renderActions() {
+
+    if (message.deletedAt) { return null; }
+    return (
+      <div
+        ref={reactionElement}
+        data-chat-message-actions
+        className={`${styles.actions} mt-1.5 flex flex-wrap items-center gap-1 ${own ? 'justify-end' : ''}`}
+      >
+        <ChatReactionPicker disabled={false} onReact={onReact} />
+        {reactions}
+        <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" onClick={onReply}>{copy.reply}</Button>
+        <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" onClick={onPin}>{message.pinned ? copy.unpin : copy.pin}</Button>
+        {own && (
+          <>
+            <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" disabled={busy} onClick={onEdit}>{copy.edit}</Button>
+            <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" disabled={busy} onClick={onDelete}>{copy.delete}</Button>
+            <span className="ml-1 self-center text-[10px] text-tertiary">{read ? copy.read : copy.sent}</span>
+          </>
+        )}
+      </div>
+    );
+
+  }
+
   return (<article id={`message-${message.id}`} aria-busy={busy} className={`group flex gap-3 px-4 py-4 sm:px-6 ${own ? 'flex-row-reverse' : ''}`}>
 
     <InitialsAvatar name={message.author}/>
@@ -71,12 +97,7 @@ export function MessageRow({ message, reply, own, read, userId, busy, failed, on
 
       </div>
 
-      {!message.deletedAt && <><div ref={reactionElement} className={`${styles.actions} mt-1.5 flex flex-wrap items-center gap-1 ${own ? 'justify-end' : ''}`}>
-        {reactions}
-        <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" onClick={onReply}>{copy.reply}</Button>
-        <Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" onClick={onPin}>{message.pinned ? copy.unpin : copy.pin}</Button>
-        {own && <><Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" disabled={busy} onClick={onEdit}>{copy.edit}</Button><Button variant="ghost" className="min-h-8 px-2 py-1 text-[11px]" disabled={busy} onClick={onDelete}>{copy.delete}</Button></>}
-      </div><div className={`flex items-center gap-1 ${own ? 'justify-end' : ''}`}><ChatReactionPicker disabled={false} onReact={onReact}/>{own && <span className="ml-1 self-center text-[10px] text-tertiary">{read ? copy.read : copy.sent}</span>}</div></>}
+      {renderActions()}
 
       {failed && <p role="alert" className="mt-2 text-xs text-error-primary">{copy.actionFailedHint}</p>}
     </div>

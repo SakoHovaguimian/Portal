@@ -171,9 +171,6 @@
 }
 
 .cardImage {
-  overflow: hidden;
-  inline-size: 100%;
-  aspect-ratio: 16 / 9;
   border-radius: var(--radius-control);
   background: var(--color-bg-secondary_subtle);
 }

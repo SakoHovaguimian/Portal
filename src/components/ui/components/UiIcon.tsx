@@ -8,6 +8,7 @@ const paths: Record<IconName, string> = {
   play: 'M8 5v14l11-7L8 5Z',
   pause: 'M9 5v14m6-14v14',
   smile: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0ZM8 9h.01M16 9h.01M8 14a4 4 0 0 0 8 0',
+  clap: 'm9 13-4-4a1.4 1.4 0 0 1 2-2l3 3-2-4a1.4 1.4 0 0 1 2.5-1.2l3 5.7.1-2a1.5 1.5 0 0 1 3 .2v5.6c0 4-2.4 6.7-6 6.7-2.4 0-3.6-.9-5-2.4l-2.9-3.3a1.4 1.4 0 0 1 2-2l2.5 1.8M17 3l1.2 1.5m2-1 1.7.5m-2 3.2 1.8.4M19 12c.7 2.5.6 4.7-.5 6.5',
   shift: 'm12 3 9 9h-5v9H8v-9H3l9-9Z',
   image: 'M3 3h18v18H3V3Zm0 14 6-6 4 4 3-3 5 5M15 7h.01',
   upload: 'M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6',
@@ -95,6 +96,8 @@ const paths: Record<IconName, string> = {
     'M20 11a8 8 0 0 0-14.9-3.9M4 4v4h4m-4 5a8 8 0 0 0 14.9 3.9M20 20v-4h-4',
   clock: 'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Zm9-5v5l3 2',
   chevronLeft: 'm15 5-7 7 7 7',
+  chevronsLeft: 'm11 6-6 6 6 6m8-12-6 6 6 6',
+  chevronsRight: 'm13 6 6 6-6 6M5 6l6 6-6 6',
   arrowRight: 'M4 12h16m-6-6 6 6-6 6',
   layers: 'm12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
   phone:

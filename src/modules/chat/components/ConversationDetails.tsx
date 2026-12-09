@@ -219,6 +219,7 @@ export function ConversationDetails({ conversation, messages, people, userId, va
         <div className="grid gap-5">
           <MultiSelect
             label={copy.people}
+            presentation="tokens"
             value={newMembers}
             options={options}
             onValueChange={setNewMembers}

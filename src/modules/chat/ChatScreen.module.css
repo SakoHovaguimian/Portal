@@ -1,3 +1,7 @@
+.threadLog [data-chat-message-actions] > [id] {
+  scroll-margin-block-start: 0;
+}
+
 @media (max-width: 39.999rem) {
   .threadOpen :global(.ui-page-header) > div {
     align-items: center;

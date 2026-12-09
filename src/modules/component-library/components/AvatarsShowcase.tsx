@@ -101,6 +101,7 @@ export function AvatarsShowcase() {
             label={copy.examples.avatarGroup}
             items={people}
             max={3}
+            overflow="inline"
           />
         </div>
       );

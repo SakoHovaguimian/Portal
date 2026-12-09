@@ -1,6 +1,42 @@
 export * from './components/AlertModal';
 
+export * from './components/AspectRatio';
+
+export type { AspectRatioProps } from './models/aspectRatioProps';
+
 export * from './components/Button';
+
+export * from './components/AddToCart';
+
+export type { AddToCartProps } from './models/addToCartProps';
+
+export * from './components/ClapButton';
+
+export type { ClapButtonProps } from './models/clapButtonProps';
+
+export { playConfetti } from './lib/playConfetti';
+
+export type { ConfettiOrigin } from './models/confettiOrigin';
+
+export * from './components/DownloadButton';
+
+export type { DownloadButtonProps } from './models/downloadButtonProps';
+
+export * from './components/PollVote';
+
+export type { PollVoteProps } from './models/pollVoteProps';
+
+export type { PollVoteOption } from './models/pollVoteOption';
+
+export * from './components/ReactionPicker';
+
+export type { ReactionPickerProps } from './models/reactionPickerProps';
+
+export type { ReactionPickerItem } from './models/reactionPickerItem';
+
+export * from './components/TaskCheck';
+
+export type { TaskCheckProps } from './models/taskCheckProps';
 
 export * from './components/Card';
 
@@ -9,6 +45,12 @@ export * from './components/DataTable';
 export * from './components/Input';
 
 export * from './components/ColorInput';
+
+export * from './components/ColorSelector';
+
+export type { ColorSelectorOption } from './models/colorSelectorOption';
+
+export type { ColorSelectorProps } from './models/colorSelectorProps';
 
 export * from './components/Select';
 
@@ -47,6 +89,14 @@ export * from './components/PasswordInput';
 export * from './components/DirectoryFilters';
 
 export * from './components/DirectoryPagination';
+
+export * from './components/Pagination';
+
+export type { PaginationProps } from './models/paginationProps';
+
+export * from './components/Marquee';
+
+export type { MarqueeProps } from './models/marqueeProps';
 
 export * from './components/Badge';
 
@@ -89,6 +139,16 @@ export * from './components/Message';
 export * from './components/PageHeader';
 
 export * from './components/Radio';
+
+export * from './components/RadioGroup';
+
+export type { RadioGroupProps } from './models/radioGroupProps';
+
+export * from './components/WheelPicker';
+
+export type { WheelPickerOption } from './models/wheelPickerOption';
+
+export type { WheelPickerProps } from './models/wheelPickerProps';
 
 export * from './components/SectionCardView';
 

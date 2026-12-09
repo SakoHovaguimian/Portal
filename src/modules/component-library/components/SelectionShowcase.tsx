@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
-import { Checkbox, Radio, SegmentedTabs, Switch } from '@/components/ui';
-import { strings } from '@/strings';
+import { Checkbox, Radio, RadioGroup, SegmentedTabs, Switch } from '@/components/ui';
+import { formMotionStrings, portalUiStrings, strings } from '@/strings';
 
 import { ShowcaseSection } from './ShowcaseSection';
 
@@ -12,6 +12,7 @@ const radioValues = { selected: 'selected', unselected: 'unselected' };
 
 export function SelectionShowcase() {
 
+  const radioName = useId();
   const [on, setOn] = useState(true);
   const [off, setOff] = useState(false);
   const [checked, setChecked] = useState(true);
@@ -44,44 +45,62 @@ export function SelectionShowcase() {
             {copy.checkboxes}
           </legend>
           <Checkbox
-            label={copy.checked}
+            label={portalUiStrings.library.selectAll}
+            description={checked !== unchecked ? formMotionStrings.checkbox.mixed : undefined}
+            checked={checked && unchecked}
+            indeterminate={checked !== unchecked}
+            onChange={(event) => {
+
+              setChecked(event.target.checked);
+              setUnchecked(event.target.checked);
+
+            }}
+          />
+          <Checkbox
+            label={copy.sampleSteps[0]}
             checked={checked}
             onChange={(event) => setChecked(event.target.checked)}
           />
           <Checkbox
-            label={copy.unchecked}
+            label={copy.sampleSteps[1]}
             checked={unchecked}
             onChange={(event) => setUnchecked(event.target.checked)}
           />
           <Checkbox label={copy.disabled} disabled />
           <Checkbox label={copy.disabledChecked} defaultChecked disabled />
         </fieldset>
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-xs font-semibold text-primary">
-            {copy.radios}
-          </legend>
+        <div className="min-w-0">
+          <RadioGroup
+            aria-labelledby={`${radioName}-title`}
+            legend={
+              <span id={`${radioName}-title`} className="mb-2 block text-xs font-semibold text-primary">
+                {copy.radios}
+              </span>
+            }
+          >
+            <Radio
+              name={radioName}
+              label={copy.selected}
+              value={radioValues.selected}
+              checked={radio === 'selected'}
+              onChange={() => setRadio('selected')}
+            />
+            <Radio
+              name={radioName}
+              label={copy.unselected}
+              value={radioValues.unselected}
+              checked={radio === 'unselected'}
+              onChange={() => setRadio('unselected')}
+            />
+            <Radio name={radioName} label={copy.disabled} disabled />
+          </RadioGroup>
           <Radio
-            name="library-radio"
-            label={copy.selected}
-            value={radioValues.selected}
-            checked={radio === 'selected'}
-            onChange={() => setRadio('selected')}
-          />
-          <Radio
-            name="library-radio"
-            label={copy.unselected}
-            value={radioValues.unselected}
-            checked={radio === 'unselected'}
-            onChange={() => setRadio('unselected')}
-          />
-          <Radio name="library-radio-disabled" label={copy.disabled} disabled />
-          <Radio
-            name="library-radio-disabled-selected"
+            name={`${radioName}-disabled-selected`}
             label={copy.disabledSelected}
             defaultChecked
             disabled
           />
-        </fieldset>
+        </div>
       </div>
     );
 

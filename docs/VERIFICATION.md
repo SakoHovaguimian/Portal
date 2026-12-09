@@ -370,3 +370,16 @@ The import and deprecation scans covered 1,164 application TypeScript files. Ele
 | 2. Repeatable deployment      | Live authentication depends on a stable session secret and persistent SQLite storage.                                                 | Publish one verified single-host deployment recipe with a mounted volume. Its acceptance check should sign in, restart the app, and use the same session. [Create T3 App’s Docker deployment guide](https://create.t3.gg/en/deployment/docker)   |
 | 3. SaaS profile depth         | Portal already supplies roles, profile management, and a dashboard. Its SaaS preset has no team invitation or subscription lifecycle. | For a paid, multi-user product, add workspace membership and invitations first, then attach billing to the workspace through the backend. [Next.js SaaS Starter](https://github.com/nextjs/saas-starter)                                         |
 | 4. Localization               | Copy is centralized in one English catalog.                                                                                           | Pilot a second locale across sign-in, validation, and date formatting, with one locale selection shared by server and client rendering. [Makerkit Lite](https://github.com/makerkit/nextjs-saas-starter-kit-lite)                                |
+
+## Motion Controls And Carbon — December 9, 2026
+
+- The second ESLint formatting pass left the source unchanged. `npm run check`, `DEMO_MODE=true npm run build`, and `git diff --check` passed on Node 22.21.1.
+- Safari loaded the complete Developer Settings library. Focused Chromium checks exercised keyboard pagination, submenu navigation, a color preset with alpha, gallery navigation and zoom, reorder and undo, and the micro-interaction specimens.
+- At 375px, poll rows fit their container and the reaction tray fit the viewport. Carbon's dark surface rendered at `#090909`. Pagination retained seven page slots at desktop width and showed a compact range at narrow width. Confetti faded at staggered rates and cleared its particles. Password reveal preserved selection and respected both stored and device reduced motion.
+- Demo chat accepted a reaction and downloaded `launch-notes.txt` through the authenticated attachment route. Member searches retained selections across filters. Live backend behavior remains a deployment check.
+
+### Interaction Repairs
+
+- Chromium screenshots confirmed that the poll fill stays inside its complete outline, pagination shows one active marker, the password stays inside the native field, and confetti is visible in motion. At 320px the poll remained within its panel, the reaction choices stayed in one row, and the compact pager advanced.
+- Moving a poll vote updated all three shares. Two rapid celebrations reused one canvas and removed it after the last particle faded. Reduced motion showed the celebration confirmation immediately. Reveal preserved a selected password range and input focus before re-masking.
+- In demo Chat, the latest message’s picker stayed inside the visible scroll area and selected Love by pointer. The persisted reaction appeared on the message.

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { UiIcon } from '@/components/ui';
+import { AspectRatio, UiIcon } from '@/components/ui';
 import { portalPublishingStrings } from '@/strings';
 
 import styles from '../Blog.module.css';
@@ -26,7 +26,7 @@ export function BlogArticleCard({
       data-variant={variant}
     >
       {isBlogImageUrl(article.cover) && (
-        <div className={styles.cardImage}>
+        <AspectRatio ratio={16 / 9} animated={false} className={styles.cardImage}>
           <Image
             src={blogCoverSource(article.cover)}
             unoptimized
@@ -39,7 +39,7 @@ export function BlogArticleCard({
                 : '(max-width: 639px) 100vw, (max-width: 959px) 50vw, 33vw'
             }
           />
-        </div>
+        </AspectRatio>
       )}
       <div className={styles.cardCopy}>
         <Heading>

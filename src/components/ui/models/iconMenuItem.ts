@@ -9,4 +9,5 @@ export type IconMenuItem<T extends string> = {
   intent?: 'danger';
   disabled?: boolean;
   selected?: boolean;
+  children?: IconMenuItem<T>[];
 };

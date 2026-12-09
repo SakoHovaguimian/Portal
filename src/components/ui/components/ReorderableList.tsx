@@ -1,12 +1,15 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 
 import { cn } from '../lib/cn';
 import { useListMotion } from '../lib/useListMotion';
+import type { ReorderUndo } from '../models/reorderUndo';
 import type { ReorderableListProps } from '../models/reorderableListProps';
 import { useReorderDrag } from '../useReorderDrag';
+import { strings } from '@/strings';
 
+import { Button } from './Button';
 import { IconButton } from './IconButton';
 import { ListGroup } from './ListRow';
 import { UiIcon } from './UiIcon';
@@ -16,6 +19,7 @@ export function ReorderableList<T extends { id: string }>({
   items,
   variant = 'list',
   disabled,
+  undo = false,
   label,
   handleLabel,
   upLabel,
@@ -25,27 +29,66 @@ export function ReorderableList<T extends { id: string }>({
 }: ReorderableListProps<T>) {
 
   const skipMotion = useRef(false);
+  const [lastMove, setLastMove] = useState<ReorderUndo>();
+  const [announcement, setAnnouncement] = useState('');
   const listRef = useListMotion(skipMotion);
   const reorder = useReorderDrag(listRef, (id, targetId) => {
 
     skipMotion.current = true;
-    onMove(id, targetId);
+    move(id, targetId);
 
   });
+  const copy = strings.ui.reorderableList;
+  const canUndo = undo && lastMove?.order.length === items.length && items.every((item, index) => item.id === lastMove.order[index]);
 
-  function moveAndFocus(id: string, targetId: string, trigger: HTMLElement) {
+  function move(id: string, targetId: string) {
 
-    const row = trigger.closest<HTMLElement>('[data-motion-key]');
+    const from = items.findIndex((item) => item.id === id);
+    const to = items.findIndex((item) => item.id === targetId);
+    if (from === to || from < 0 || to < 0) { return; }
+    if (undo) {
+
+      const order = items.map((item) => item.id);
+      order.splice(from, 1);
+      order.splice(to, 0, id);
+      setLastMove({ id, targetId: items[from + Math.sign(to - from)].id, order });
+
+    }
     onMove(id, targetId);
+    setAnnouncement(copy.movedMessage(to + 1, items.length));
+
+  }
+
+  function focusHandle(id: string) {
+
     // Moving a keyed row can blur its active control in Safari. Keep keyboard
     // focus on its handle, including when an arrow becomes disabled at an edge.
     requestAnimationFrame(() => {
 
-      if (!row?.isConnected) { return; }
-      const handle = row.querySelector<HTMLElement>('[data-reorder-handle]');
+      const rows = Array.from(listRef.current?.querySelectorAll<HTMLElement>(':scope > [data-motion-key]') ?? []);
+      const row = rows.find((item) => item.dataset.motionKey === id);
+      const handle = row?.querySelector<HTMLElement>('[data-reorder-handle]');
       if (handle && !handle.hasAttribute('disabled')) { handle.focus({ preventScroll: true }); }
 
     });
+
+  }
+
+  function moveAndFocus(id: string, targetId: string) {
+
+    move(id, targetId);
+    focusHandle(id);
+
+  }
+
+  function undoMove() {
+
+    if (!lastMove || !canUndo || disabled || reorder.drag) { return; }
+    const position = items.findIndex((item) => item.id === lastMove.targetId);
+    onMove(lastMove.id, lastMove.targetId);
+    setLastMove(undefined);
+    setAnnouncement(copy.movedMessage(position + 1, items.length));
+    focusHandle(lastMove.id);
 
   }
 
@@ -77,13 +120,7 @@ export function ReorderableList<T extends { id: string }>({
               variant="ghost"
               label={upLabel(item)}
               disabled={disabled || index === 0}
-              onClick={(event) =>
-                moveAndFocus(
-                  item.id,
-                  items[index - 1].id,
-                  event.currentTarget,
-                )
-              }
+              onClick={() => moveAndFocus(item.id, items[index - 1].id)}
             >
               <UiIcon name="arrowUp" />
             </IconButton>
@@ -91,13 +128,7 @@ export function ReorderableList<T extends { id: string }>({
               variant="ghost"
               label={downLabel(item)}
               disabled={disabled || index === items.length - 1}
-              onClick={(event) =>
-                moveAndFocus(
-                  item.id,
-                  items[index + 1].id,
-                  event.currentTarget,
-                )
-              }
+              onClick={() => moveAndFocus(item.id, items[index + 1].id)}
             >
               <UiIcon name="arrowUp" className="rotate-180" />
             </IconButton>
@@ -131,7 +162,7 @@ export function ReorderableList<T extends { id: string }>({
               if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') { return; }
               event.preventDefault();
               const next = items[index + (event.key === 'ArrowUp' ? -1 : 1)];
-              if (!disabled && next) { moveAndFocus(item.id, next.id, event.currentTarget); }
+              if (!disabled && next && !reorder.drag) { moveAndFocus(item.id, next.id); }
 
             }}
           >
@@ -146,17 +177,28 @@ export function ReorderableList<T extends { id: string }>({
   const itemRows = items.map(renderItemRow);
 
   return (
-    <ListGroup
-      ordered
-      label={label}
-      listRef={listRef}
-      className={cn(
-        'relative',
-        variant === 'cards' && 'gap-4 divide-y-0 overflow-visible rounded-none border-0 bg-transparent',
+    <>
+      <ListGroup
+        ordered
+        label={label}
+        listRef={listRef}
+        className={cn(
+          'relative',
+          variant === 'cards' && 'gap-4 divide-y-0 overflow-visible rounded-none border-0 bg-transparent',
+        )}
+      >
+        {itemRows}
+      </ListGroup>
+      <p role="status" className="sr-only">{announcement}</p>
+      {canUndo && (
+        <div className="mt-2 flex justify-end">
+          <Button variant="ghost" disabled={disabled || Boolean(reorder.drag)} onClick={undoMove}>
+            <UiIcon name="undo" />
+            {copy.undo}
+          </Button>
+        </div>
       )}
-    >
-      {itemRows}
-    </ListGroup>
+    </>
   );
 
 }

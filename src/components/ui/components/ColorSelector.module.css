@@ -1,0 +1,13 @@
+.ring {
+  transition: translate var(--motion-duration-base) var(--motion-ease-out);
+}
+
+:global(html[data-motion='reduced']) .ring {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    transition: none;
+  }
+}

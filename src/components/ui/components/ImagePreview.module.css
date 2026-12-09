@@ -1,0 +1,26 @@
+.picture {
+  animation: picture-enter var(--motion-duration-base) var(--motion-ease-out)
+    both;
+}
+
+@keyframes picture-enter {
+  from {
+    opacity: 0;
+    scale: var(--motion-button-press-scale);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+:global(html[data-motion='reduced']) .picture {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    animation: none;
+  }
+}

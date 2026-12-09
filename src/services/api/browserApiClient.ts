@@ -20,9 +20,32 @@ export class BrowserApiClient implements ApiClientInterface {
 
   async request<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
 
+    const response = await this.send(path, options, 'application/json');
+    return parseApiResponse<T>(response);
+
+  }
+
+  // **************************************
+  // MARK: - REQUEST AUTHENTICATED PROXY FILE
+  // **************************************
+
+  async requestFile(path: string, signal: AbortSignal): Promise<Response> {
+
+    const response = await this.send(path, { signal }, '*/*');
+    if (!response.ok) { await parseApiResponse<never>(response); }
+    return response;
+
+  }
+
+  // **************************************
+  // MARK: - SEND AUTHENTICATED PROXY REQUEST
+  // **************************************
+
+  private async send(path: string, options: ApiRequestOptions, accept: string): Promise<Response> {
+
     if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\')) { throw new Error(strings.errors.invalidPath); }
     const headers = new Headers(options.headers);
-    headers.set('accept', 'application/json');
+    headers.set('accept', accept);
     const multipart = options.body instanceof FormData;
     if (options.body !== undefined && !multipart) { headers.set('content-type', 'application/json'); }
     const response = await fetch(`${this.prefix}${path === '/' ? '' : path}`, {
@@ -48,7 +71,7 @@ export class BrowserApiClient implements ApiClientInterface {
       );
 
     }
-    return parseApiResponse<T>(response);
+    return response;
 
   }
 
