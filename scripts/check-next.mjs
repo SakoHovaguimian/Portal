@@ -12,6 +12,8 @@ const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, root);
 const sourceFiles = parsed.fileNames.filter((file) => path.resolve(file).startsWith(sourceDirectory));
 const host = {
   ...ts.sys,
+  // The language service expects a method, while ts.sys exposes a boolean.
+  useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
   getScriptFileNames: () => parsed.fileNames,
   getScriptVersion: () => '0',
   getScriptSnapshot: (file) => {
