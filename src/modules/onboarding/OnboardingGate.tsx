@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { redirect, usePathname, useSearchParams } from 'next/navigation';
 import type { Route } from 'next';
 
 import { QueryBoundary, InlineLoading } from '@/components/ui';
@@ -14,30 +13,26 @@ import { isOnboardingRecoveryPath } from './onboardingConfiguration';
 export function OnboardingGate({ children }: OnboardingGateProps) {
 
   const pathname = usePathname();
-  const router = useRouter();
   const runtime = useRuntimeConfig();
   const enabled = runtime.onboardingEnabled ?? runtime.demoMode;
   const query = useOnboarding(enabled);
   const recovery = isOnboardingRecoveryPath(pathname);
 
-  useEffect(() => {
-
-    if (enabled && !recovery && query.data && !query.data.completedAt) {
-
-      const target = window.location.pathname + window.location.search;
-      router.replace(
-        `/onboarding?redirectTo=${encodeURIComponent(target)}` as Route,
-      );
-
-    }
-
-  }, [enabled, recovery, query.data, router]);
-
   if (!enabled || recovery) { return children; }
+  if (query.data && !query.data.completedAt) { return <OnboardingRedirect />; }
   return (
     <QueryBoundary query={query} loadingFallback={<InlineLoading />}>
-      {(progress) => (progress.completedAt ? children : <InlineLoading />)}
+      {() => children}
     </QueryBoundary>
   );
+
+}
+
+function OnboardingRedirect() {
+
+  const pathname = usePathname();
+  const search = useSearchParams().toString();
+  const target = search ? `${pathname}?${search}` : pathname;
+  return redirect(`/onboarding?redirectTo=${encodeURIComponent(target)}` as Route);
 
 }

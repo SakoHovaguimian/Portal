@@ -3,7 +3,7 @@ import { AuthError } from '@/errors/domainErrors';
 import type { SignupInput } from '@/models/auth';
 import type { FirebaseAuthServiceInterface } from '@/services/auth/firebaseAuthServiceInterface';
 import type { FirebaseAuthSession } from '@/services/auth/models/firebaseAuthSession';
-import { strings } from '@/strings';
+import { portalDemoStrings, strings } from '@/strings';
 
 import { createDemoOnboarding } from '@/modules/onboarding/demo/onboardingState';
 import { getDemoState, passwordMatches, passwordRecord } from './demoState';
@@ -20,14 +20,22 @@ export class DemoFirebaseAuthService implements FirebaseAuthServiceInterface {
     const user = state.users.find(
       (user) => user.email.toLowerCase() === email.trim().toLowerCase(),
     );
-    const credential = user && state.credentials.get(user.external_id);
-    if (
-      !user ||
-      user.disabled ||
-      user.deleted ||
-      !credential ||
-      !passwordMatches(password, credential)
-    ) { throw new AuthError(strings.auth.invalidCredentialsHint); }
+    if (!user || user.disabled || user.deleted) { throw new AuthError(strings.auth.invalidCredentialsHint); }
+    let credential = state.credentials.get(user.external_id);
+    if (credential === 'preset') {
+
+      const record = await passwordRecord(portalDemoStrings.seedPasswordData);
+      if (state.credentials.get(user.external_id) === 'preset') {
+        state.credentials.set(user.external_id, record);
+      }
+      credential = record;
+
+    }
+    // A reset or account deletion can finish while scrypt is running.
+    if (!credential || !(await passwordMatches(password, credential)) ||
+      state !== getDemoState() || user.disabled || user.deleted) {
+      throw new AuthError(strings.auth.invalidCredentialsHint);
+    }
     return this.session(user.external_id, user.email);
 
   }
@@ -40,6 +48,8 @@ export class DemoFirebaseAuthService implements FirebaseAuthServiceInterface {
 
     const state = getDemoState();
     const email = input.email.trim().toLowerCase();
+    const credential = await passwordRecord(input.password);
+    if (state !== getDemoState()) { throw new AuthError(strings.errors.sessionExpired); }
     if (state.users.some((user) => user.email.toLowerCase() === email)) { throw new AuthError(strings.auth.emailExistsHint, 409); }
     const now = new Date().toISOString();
     const user = {
@@ -58,7 +68,7 @@ export class DemoFirebaseAuthService implements FirebaseAuthServiceInterface {
     };
     state.users.push(user);
     createDemoOnboarding(user);
-    state.credentials.set(user.external_id, passwordRecord(input.password));
+    state.credentials.set(user.external_id, credential);
     return this.session(user.external_id, email);
 
   }

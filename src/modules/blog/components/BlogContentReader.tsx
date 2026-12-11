@@ -1,4 +1,4 @@
-import { MarkdownContent } from '@/components/ui';
+import { MarkdownContent } from '@/components/ui/components/MarkdownContent';
 import { portalPublishingStrings } from '@/strings';
 
 import styles from '../BlogContent.module.css';

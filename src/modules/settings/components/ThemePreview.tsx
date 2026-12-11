@@ -1,3 +1,5 @@
+import { memo } from 'react';
+
 import { strings } from '@/strings';
 import { getThemePreviewStyle } from '@/themes';
 
@@ -6,8 +8,19 @@ import type { ThemePreviewProps } from '../models/themePreviewProps';
 
 const copy = strings.designSystem.themeStudio;
 
+// Keep the server-rendered swatches scoped to the roles used by ThemeStudio.module.css.
+const previewRoles = [
+  '--border-width-control', '--border-style-control', '--color-border-secondary', '--color-border-brand',
+  '--color-body', '--color-primary', '--color-bg-primary', '--color-bg-secondary', '--color-bg-brand-solid',
+  '--color-text-primary', '--color-text-secondary', '--color-text-primary_on-brand', '--color-selection-fill',
+  '--font-body', '--font-display', '--font-weight-semibold', '--text-xs', '--text-xs--line-height',
+  '--text-sm', '--text-sm--line-height', '--text-lg', '--text-2xl',
+  '--radius-card', '--radius-button', '--radius-control', '--dashboard-sidebar-item-radius',
+  '--shadow-card', '--shadow-control', '--space-field', '--space-panel', '--button-padding-inline',
+] as const;
+
 // A noninteractive specimen keeps the entire choice a single radio target.
-export function ThemePreview({
+export const ThemePreview = memo(function ThemePreview({
   themeId,
   mode,
 }: ThemePreviewProps) {
@@ -16,7 +29,7 @@ export function ThemePreview({
     <span
       aria-hidden="true"
       className={styles.preview}
-      style={getThemePreviewStyle(themeId, mode)}
+      style={getThemePreviewStyle(themeId, mode, previewRoles)}
     >
       <span className={styles.previewRail}>
         <span className={styles.previewMark} />
@@ -40,4 +53,4 @@ export function ThemePreview({
     </span>
   );
 
-}
+});

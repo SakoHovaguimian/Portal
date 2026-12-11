@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { StatusPage } from '@/components/StatusPage';
-import { Button, UiIcon } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { getProjectRouting } from '@/config/getProjectRouting';
 import { getDefaultProjectRoute } from '@/config/projectRoutes';
 import { strings } from '@/strings';

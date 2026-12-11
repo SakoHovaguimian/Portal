@@ -3,7 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
-import { Button, UiIcon } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { portalModules } from '@/config/portalModules';
 import type { SlugRouteProps } from '@/models/slugRouteProps';
 import { portalPublishingStrings } from '@/strings';

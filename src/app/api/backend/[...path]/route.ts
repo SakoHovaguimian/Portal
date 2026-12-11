@@ -96,11 +96,13 @@ async function handle(
 
     const forward = async (input: Request, target: string) => {
 
-      const retry = input.clone();
+      // Reuse the bytes on a single retry instead of teeing a second upload stream.
+      const body = ['GET', 'HEAD'].includes(input.method) ? undefined : await input.arrayBuffer();
       const response = await container.apiClient.proxy(
         input,
         target,
         activeSession.auth.idToken,
+        body,
       );
       if (response.status !== 401) { return response; }
       await response.body?.cancel();
@@ -110,9 +112,10 @@ async function handle(
       if (!refreshed) { throw new AuthError(strings.errors.sessionExpired); }
       activeSession = refreshed;
       const result = await container.apiClient.proxy(
-        retry,
+        input,
         target,
         refreshed.auth.idToken,
+        body,
       );
       if (result.status === 401) {
 

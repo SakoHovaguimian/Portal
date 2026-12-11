@@ -14,7 +14,7 @@ The dashboard and Appearance offer the Component Library link when the effective
 
 ## Accounts And Signup
 
-All seeded accounts use `password123`. The sign-in screen offers these presets:
+All seeded accounts use `password123`. Each seeded account derives its own salted hash on first sign-in. Signups hash the submitted password before inserting the account. Both paths use asynchronous scrypt and check for resets before completing.
 
 | Preset         | Email                    | Behavior                                                                                         |
 | -------------- | ------------------------ | ------------------------------------------------------------------------------------------------ |

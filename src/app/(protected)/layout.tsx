@@ -5,6 +5,8 @@ import { getServerSession } from '@/lib/server/getServerSession';
 import type { ChildrenProps } from '@/models/childrenProps';
 import { AppProviders } from '@/providers/AppProviders';
 
+import { getInitialOnboarding } from '@/modules/onboarding/server/getInitialOnboarding';
+
 export default async function ProtectedLayout({
   children,
 }: ChildrenProps) {
@@ -15,8 +17,9 @@ export default async function ProtectedLayout({
     redirect('/login');
   }
 
+  const initialOnboarding = await getInitialOnboarding(session.user.id);
   return (
-    <AppProviders session={session}>
+    <AppProviders session={session} initialOnboarding={initialOnboarding}>
       <ProtectedShell initialSession={session}>{children}</ProtectedShell>
     </AppProviders>
   );

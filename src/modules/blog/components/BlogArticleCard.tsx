@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { AspectRatio, UiIcon } from '@/components/ui';
+import { AspectRatio } from '@/components/ui/components/AspectRatio';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { portalPublishingStrings } from '@/strings';
 
 import styles from '../Blog.module.css';

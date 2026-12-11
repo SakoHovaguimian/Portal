@@ -23,7 +23,7 @@ export async function validatePublicImageUpload(
   if (!(file instanceof File)) { throw new ValidationError(copy.imageMissingErrorHint); }
   if (!publicImageMimeTypes.some((type) => type === file.type)) { throw new ValidationError(copy.imageTypeErrorHint); }
   if (!file.size || file.size > publicImageMaxBytes) { throw new ValidationError(copy.imageSizeErrorHint); }
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   const signatures: Record<string, () => boolean> = {
     'image/png': () => {
 

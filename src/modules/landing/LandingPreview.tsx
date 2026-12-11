@@ -1,4 +1,5 @@
-import { Badge, UiIcon } from '@/components/ui';
+import { Badge } from '@/components/ui/components/Badge';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { strings } from '@/strings';
 
 import styles from './LandingPage.module.css';

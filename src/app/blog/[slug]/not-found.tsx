@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { Button } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
 import { portalPublishingStrings } from '@/strings';
 
 import styles from '@/modules/blog/Blog.module.css';

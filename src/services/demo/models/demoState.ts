@@ -7,6 +7,6 @@ export interface DemoState {
   generation: string;
   users: DemoUser[];
   featureRequests: FeatureRequestTransport[];
-  credentials: Map<string, DemoPasswordRecord>;
+  credentials: Map<string, DemoPasswordRecord | 'preset'>;
   refreshTokens: Map<string, string>;
 }

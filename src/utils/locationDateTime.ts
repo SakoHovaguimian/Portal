@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-import type { SavedScheduleInput } from '@/models/savedScheduleInput';
-
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
 function formatter(timezone: string) {
@@ -26,7 +24,7 @@ function formatter(timezone: string) {
 
 }
 
-export function localDateTime(instant: string, timezone: string) {
+function localDateTime(instant: string, timezone: string) {
 
   const date = new Date(instant);
   const parts = formatter(timezone).formatToParts(date);
@@ -75,57 +73,5 @@ export function localDateTimeInstants(
   } catch {
     return [];
   }
-
-}
-
-export function localDateTimeToUtc(
-  value: string,
-  timezone: string,
-  preferredInstant?: string,
-) {
-
-  const instants = localDateTimeInstants(value, timezone);
-  return preferredInstant && instants.includes(preferredInstant)
-    ? preferredInstant
-    : (instants[0] ?? null);
-
-}
-
-export function newLocalSchedule(locationId: string, timezone: string) {
-
-  // Minute precision keeps the initial native controls easy to edit.
-  const instant = new Date(
-    Math.floor(Date.now() / 60_000) * 60_000,
-  ).toISOString();
-  const local = localDateTime(instant, timezone).slice(0, 16);
-  return {
-    locationId,
-    timezone,
-    starts: local,
-    ends: '',
-    startsInstant: instant,
-    endsInstant: undefined,
-  };
-
-}
-
-export function savedLocalSchedule(schedule: SavedScheduleInput) {
-
-  let timezone = schedule.timezone;
-  try {
-    formatter(timezone);
-  } catch {
-    timezone = 'UTC';
-  }
-  return {
-    locationId: schedule.locationId,
-    timezone,
-    starts: localDateTime(schedule.startsAt, timezone),
-    ends: schedule.endsAt ? localDateTime(schedule.endsAt, timezone) : '',
-    startsInstant: new Date(schedule.startsAt).toISOString(),
-    endsInstant: schedule.endsAt
-      ? new Date(schedule.endsAt).toISOString()
-      : undefined,
-  };
 
 }

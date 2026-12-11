@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { io } from 'socket.io-client';
+import type { Socket } from 'socket.io-client';
 import { useQueryClient } from '@tanstack/react-query';
 
 import type { ChildrenProps } from '@/models/childrenProps';
@@ -103,59 +103,81 @@ export function RealtimeProvider({ children }: ChildrenProps) {
   }, [notifications, receive]);
   useEffect(() => {
 
-    if (config.demoMode || !config.socketUrl) { return; }
+    const socketUrl = config.socketUrl;
+    if (config.demoMode || !socketUrl) { return; }
     let stopped = false;
-    const socket = io(config.socketUrl, {
-      autoConnect: false,
-      transports: ['websocket'],
-      reconnectionDelay: 1000,
-      reconnectionDelayMax: 15000,
-      auth: async (callback) => {
+    let activeSocket: Socket | undefined;
+    let retry: ReturnType<typeof setTimeout> | undefined;
 
-        try {
+    const connect = async () => {
 
-          const ticket = RealtimeTicketSchema.parse(
-            await container.apiClient.request('/realtime/tickets', {
-              method: 'POST',
-            }),
-          );
-          if (!stopped) { callback({ ticket: ticket.ticket }); }
+      const { io } = await import('socket.io-client');
+      if (stopped) { return; }
+      const socket = io(socketUrl, {
+        autoConnect: false,
+        transports: ['websocket'],
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 15000,
+        auth: async (callback) => {
 
-        } catch {
+          try {
 
-          if (!stopped) { callback({}); }
+            const ticket = RealtimeTicketSchema.parse(
+              await container.apiClient.request('/realtime/tickets', {
+                method: 'POST',
+              }),
+            );
+            if (!stopped) { callback({ ticket: ticket.ticket }); }
+
+          } catch {
+
+            if (!stopped) { callback({}); }
+
+          }
+
+        },
+      });
+      socket.on('connect', () => {
+
+        setStatus('connected');
+        void queryClient.invalidateQueries({ queryKey: ['chat'] });
+
+      });
+      socket.on('disconnect', () => setStatus('offline'));
+      socket.on('connect_error', () => {
+
+        setStatus('offline');
+        if (!socket.active && !stopped) {
+
+          clearTimeout(retry);
+          retry = setTimeout(() => socket.connect(), 10000);
 
         }
 
-      },
-    });
-    let retry: ReturnType<typeof setTimeout> | undefined;
-    socket.on('connect', () => {
+      });
+      socket.on('portal.event', receive);
+      activeSocket = socket;
+      socket.connect();
 
-      setStatus('connected');
-      void queryClient.invalidateQueries({ queryKey: ['chat'] });
+    };
+    const start = () => {
 
-    });
-    socket.on('disconnect', () => setStatus('offline'));
-    socket.on('connect_error', () => {
+      void connect().catch(() => {
 
-      setStatus('offline');
-      if (!socket.active && !stopped) {
+        if (stopped) { return; }
+        setStatus('offline');
+        retry = setTimeout(start, 10000);
 
-        clearTimeout(retry);
-        retry = setTimeout(() => socket.connect(), 10000);
+      });
 
-      }
-
-    });
-    socket.on('portal.event', receive);
-    socket.connect();
+    };
+    start();
     const stop = () => {
 
       stopped = true;
       clearTimeout(retry);
-      socket.removeAllListeners();
-      socket.disconnect();
+      activeSocket?.removeAllListeners();
+      activeSocket?.disconnect();
 
     };
     stopSocket.current = stop;

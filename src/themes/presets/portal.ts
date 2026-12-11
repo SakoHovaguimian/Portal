@@ -86,7 +86,7 @@ export const portalTheme = {
   },
   typography: {
     bodyFamily: 'var(--font-portal-body), system-ui, sans-serif',
-    displayFamily: 'var(--font-portal-display), system-ui, sans-serif',
+    displayFamily: 'var(--font-portal-body), system-ui, sans-serif',
     monoFamily: 'var(--font-portal-mono), ui-monospace, monospace',
     captionSize: '0.875rem',
     captionLeading: '1.25rem',

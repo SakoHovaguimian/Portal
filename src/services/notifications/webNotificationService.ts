@@ -1,13 +1,5 @@
 'use client';
-import { initializeApp, getApps } from 'firebase/app';
-import {
-  deleteToken,
-  getMessaging,
-  getToken,
-  isSupported,
-  onMessage,
-  type MessagePayload,
-} from 'firebase/messaging';
+import type { MessagePayload } from 'firebase/messaging';
 
 import type { ApiClientInterface } from '@/services/api/apiClientInterface';
 
@@ -38,12 +30,10 @@ export class WebNotificationService {
 
   private async supported() {
 
-    return (
-      window.isSecureContext &&
-      typeof window.Notification !== 'undefined' &&
-      'serviceWorker' in navigator &&
-      (await isSupported())
-    );
+    if (!window.isSecureContext || typeof window.Notification === 'undefined' ||
+      !('serviceWorker' in navigator)) { return false; }
+    const { isSupported } = await import('firebase/messaging');
+    return isSupported();
 
   }
 
@@ -51,12 +41,14 @@ export class WebNotificationService {
   // MARK: - GET FIREBASE MESSAGING
   // **************************************
 
-  private messaging() {
+  private async messaging() {
 
+    const [{ getApps, initializeApp }, { getMessaging, getToken, deleteToken, onMessage }] =
+      await Promise.all([import('firebase/app'), import('firebase/messaging')]);
     const app =
       getApps().find((app) => app.name === 'portal-messaging') ||
       initializeApp(this.config.firebase, 'portal-messaging');
-    return getMessaging(app);
+    return { client: getMessaging(app), getToken, deleteToken, onMessage };
 
   }
 
@@ -99,8 +91,8 @@ export class WebNotificationService {
   ): Promise<(() => void) | null> {
 
     if ((await this.status()) !== 'enabled') { return null; }
-    await this.register();
-    return onMessage(this.messaging(), listener);
+    const { client, onMessage } = await this.register();
+    return onMessage(client, listener);
 
   }
 
@@ -134,7 +126,8 @@ export class WebNotificationService {
 
     } finally {
 
-      await deleteToken(this.messaging());
+      const { client, deleteToken } = await this.messaging();
+      await deleteToken(client);
       this.token = null;
       localStorage.removeItem(`${this.preferenceKey}:token`);
 
@@ -152,7 +145,8 @@ export class WebNotificationService {
       scope: '/',
     });
     const registration = await navigator.serviceWorker.ready;
-    const token = await getToken(this.messaging(), {
+    const messaging = await this.messaging();
+    const token = await messaging.getToken(messaging.client, {
       vapidKey: this.config.vapidKey,
       serviceWorkerRegistration: registration,
     });
@@ -165,12 +159,13 @@ export class WebNotificationService {
 
     } catch (error) {
 
-      await deleteToken(this.messaging()).catch(() => undefined);
+      await messaging.deleteToken(messaging.client).catch(() => undefined);
       throw error;
 
     }
     this.token = token;
     localStorage.setItem(`${this.preferenceKey}:token`, token);
+    return messaging;
 
   }
 

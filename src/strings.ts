@@ -930,7 +930,6 @@ export const strings = {
       signingIn: 'Signing In...',
       signIn: 'Sign In',
       sakoExampleComData: 'sako@example.com',
-      password123Data: 'password123',
     },
     signupScreen: {
       unableToCreateAccount: 'Unable To Create Account',
@@ -1387,10 +1386,6 @@ export const strings = {
       youDoNotHavePermissionToPerformThisActionHint:
         'You do not have permission to perform this action',
       resourceNotFound: 'Resource Not Found',
-      unknownApplicationError: 'Unknown Application Error',
-    },
-    errorHandling: {
-      unexpectedNonErrorThrown: 'Unexpected Non-Error Thrown',
     },
 
     // Demo API And Fixtures
@@ -1428,9 +1423,6 @@ export const strings = {
       adaExampleComData: 'ada@example.com',
       value15551110002: '+1 555 111 0002',
       minaExampleComData: 'mina@example.com',
-    },
-    demoState: {
-      password123Data: 'password123',
     },
   },
 

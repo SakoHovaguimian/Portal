@@ -6,7 +6,6 @@ export function createQueryClient() {
     defaultOptions: {
       queries: {
         staleTime: 30_000,
-        gcTime: 5 * 60_000,
         retry(failureCount, error) {
 
           const status = (error as { status?: number })?.status;

@@ -10,6 +10,7 @@
 
 @plugin "tailwindcss-react-aria-components";
 @plugin "tailwindcss-animate";
+@plugin "../themes/themePlugin.mts";
 
 @custom-variant dark (&:where(.dark-mode, .dark-mode *));
 

@@ -9,5 +9,3 @@ export { ValidationError } from './validationError';
 export { OwnershipError } from './ownershipError';
 
 export { NotFoundError } from './notFoundError';
-
-export { UnknownAppError } from './unknownAppError';

@@ -22,6 +22,8 @@ export function SessionKeepAlive() {
             );
 
           }
+          // Finish the response even though only the status is needed.
+          return response.arrayBuffer();
 
         })
         .catch(() => undefined);

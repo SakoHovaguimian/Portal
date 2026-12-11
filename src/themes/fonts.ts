@@ -13,17 +13,13 @@ const bodyFont = IBM_Plex_Sans({
   subsets: ['latin'],
   variable: '--font-portal-body',
 });
-const headingFont = IBM_Plex_Sans({
-  subsets: ['latin'],
-  variable: '--font-portal-display',
-  weight: ['500', '600', '700'],
-});
+// Families with preload disabled download when rendered.
 const monoFont = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
   variable: '--font-portal-mono',
+  preload: false,
 });
-// Families with preload disabled download when rendered.
 const jakartaFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-portal-jakarta',
@@ -58,7 +54,6 @@ const instrumentSansFont = Instrument_Sans({
 
 export const themeFontVariables = [
   bodyFont,
-  headingFont,
   monoFont,
   jakartaFont,
   frauncesFont,

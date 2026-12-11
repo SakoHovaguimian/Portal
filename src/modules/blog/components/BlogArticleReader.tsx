@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { MarkdownContent } from '@/components/ui';
+import { MarkdownContent } from '@/components/ui/components/MarkdownContent';
 import { portalPublishingStrings } from '@/strings';
 
 import styles from '../Blog.module.css';

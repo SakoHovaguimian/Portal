@@ -1,7 +1,8 @@
 'use client';
 
 import { StatusPage } from '@/components/StatusPage';
-import { Button, UiIcon } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import type { GlobalErrorProps } from '@/models/globalErrorProps';
 import { strings } from '@/strings';
 

@@ -1,4 +1,5 @@
 import { DemoSettingsInputSchema } from '@/models/demoSettings';
+import { readAccountInput } from '@/services/api/readRequestBody';
 import { errorResponse } from '@/services/api/routeSafety';
 import { requireDeveloperAccess } from '@/services/demo/demoDevAccess';
 import { getDemoContext, writeDemoSettings } from '@/services/demo/demoRuntime';
@@ -37,7 +38,7 @@ export async function PUT(request: Request) {
   try {
 
     const { runtime, container } = await requireDeveloperAccess(request);
-    const input = DemoSettingsInputSchema.parse(await request.json());
+    const input = DemoSettingsInputSchema.parse(await readAccountInput(request));
     await writeDemoSettings(input);
     const reload = input.demoMode !== runtime.demoMode;
     if (reload) { await container.sessionService.delete(); }

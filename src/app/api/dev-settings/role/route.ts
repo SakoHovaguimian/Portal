@@ -1,3 +1,4 @@
+import { readAccountInput } from '@/services/api/readRequestBody';
 import { errorResponse } from '@/services/api/routeSafety';
 import { requireDeveloperAccess } from '@/services/demo/demoDevAccess';
 import { createDemoIdentitySession } from '@/services/demo/demoIdentity';
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
   try {
 
     const { container, session } = await requireDeveloperAccess(request, true);
-    const { role } = DemoRoleInputSchema.parse(await request.json());
+    const { role } = DemoRoleInputSchema.parse(await readAccountInput(request));
     const replacement = await createDemoIdentitySession(role);
     getDemoState().refreshTokens.delete(session.auth.refreshToken);
     await container.sessionService.create(replacement);

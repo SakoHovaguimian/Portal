@@ -1,7 +1,8 @@
 import Link from 'next/link';
 
 import { ProjectBrand } from '@/components/ProjectBrand';
-import { Button, UiIcon } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { portalModules } from '@/config/portalModules';
 import { portalPublishingStrings, strings } from '@/strings';
 

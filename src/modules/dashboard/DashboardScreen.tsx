@@ -14,6 +14,7 @@ import {
   Page,
   PageHeader,
   SegmentedTabs,
+  Skeleton,
   UiIcon,
 } from '@/components/ui';
 import { cn } from '@/components/ui/lib/cn';
@@ -53,6 +54,8 @@ export function DashboardScreen() {
   const models = useDashboardModels();
   const records = useDashboardRecords(model, search);
   const modelDetail = useDashboardModelDetail(model);
+  const loadingSummary = overview.isPending || models.isPending;
+  const loadingRecords = Boolean(model) && (records.isPending || modelDetail.isPending);
 
   const { density, setDensity } = useDashboardChromeStore();
 
@@ -118,7 +121,9 @@ export function DashboardScreen() {
         title={strings.ui.dashboardScreen.dashboard}
         description={strings.ui.dashboardScreen.description}
         meta={
-          overview.data && (
+          overview.isPending ? (
+            <Skeleton width="12rem" height="1lh" />
+          ) : overview.data && (
             <span>
               {strings.ui.dashboardScreen.dateRange(
                 new Date(overview.data.dateRange.from).toLocaleDateString(
@@ -143,30 +148,22 @@ export function DashboardScreen() {
 
   }
 
-  function renderQueryStatus() {
+  function renderQueryError() {
 
+    if (!overview.isError && !models.isError && !records.isError && !modelDetail.isError) { return null; }
     return (
-      <>
-        {(overview.isPending || models.isPending || (Boolean(model) && records.isPending)) && (
-          <InlineLoading message={strings.ui.dashboardScreen.loadingWorkspaceData} />
-        )}
-        {(overview.isError || models.isError || records.isError) && (
-          <ErrorState
-            title={strings.ui.dashboardScreen.workspaceDataUnavailable}
-            description={
-              strings.ui.dashboardScreen
-                .pleaseTryLoadingYourWorkspaceAgainHint
-            }
-            onRetry={() => {
+      <ErrorState
+        title={strings.ui.dashboardScreen.workspaceDataUnavailable}
+        description={strings.ui.dashboardScreen.pleaseTryLoadingYourWorkspaceAgainHint}
+        onRetry={() => {
 
-              void overview.refetch();
-              void models.refetch();
-              if (model) { void records.refetch(); }
+          void overview.refetch();
+          void models.refetch();
+          if (model) { void records.refetch(); }
+          if (model && modelDetail.isError) { void modelDetail.refetch(); }
 
-            }}
-          />
-        )}
-      </>
+        }}
+      />
     );
 
   }
@@ -202,6 +199,15 @@ export function DashboardScreen() {
 
   function renderRecordsPanel() {
 
+    if (loadingRecords) {
+
+      return (
+        <div className="min-h-64 p-(--space-panel)">
+          <InlineLoading message={strings.ui.dashboardScreen.loadingWorkspaceData} />
+        </div>
+      );
+
+    }
     const rows = records.data?.data ?? [];
     const hasTable = columns.length > 0;
     const title = modelDetail.data?.displayName ?? strings.ui.dashboardScreen.records;
@@ -288,15 +294,44 @@ export function DashboardScreen() {
 
   }
 
+  function renderWorkspace() {
+
+    // Show the directory once its position is stable. Analytics follows the finished table.
+    if (loadingSummary) {
+
+      return (
+        <>
+          <Card className="grid content-center gap-3 border-brand/20 bg-brand-primary shadow-none">
+            <InlineLoading message={strings.ui.dashboardScreen.loadingWorkspaceData} />
+            <Skeleton width="45%" />
+            <Skeleton width="30%" />
+          </Card>
+          <Card className="grid min-h-64 content-start gap-5 shadow-none">
+            <Skeleton width="35%" />
+            <Skeleton shape="rectangle" />
+            <Skeleton width="80%" />
+          </Card>
+        </>
+      );
+
+    }
+    return (
+      <>
+        {renderMetrics()}
+        {renderRecordDirectory()}
+        {demoMode && hasSampleAnalyticsData && !loadingRecords && <SampleAnalytics />}
+      </>
+    );
+
+  }
+
   function renderContent() {
 
     return (
-      <Page>
+      <Page aria-busy={loadingSummary || loadingRecords}>
         {renderHeader()}
-        {renderQueryStatus()}
-        {renderMetrics()}
-        {renderRecordDirectory()}
-        {demoMode && hasSampleAnalyticsData && <SampleAnalytics />}
+        {renderQueryError()}
+        {renderWorkspace()}
       </Page>
     );
 

@@ -1,4 +1,4 @@
-/* Utility registrations only. Values come from src/themes through ThemeScript and the provider. */
+/* Utility registrations only. Values come from src/themes through the Tailwind plugin. */
 @theme static {
   --font-ios-push: var(--portal-font-ios-push);
   --ios-push-background: var(--portal-ios-push-background);

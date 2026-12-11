@@ -1,7 +1,7 @@
 'use client';
 import { useState, useSyncExternalStore } from 'react';
 
-import { Button } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
 import { useRuntimeConfig } from '@/providers/RuntimeProvider';
 import { strings } from '@/strings';
 

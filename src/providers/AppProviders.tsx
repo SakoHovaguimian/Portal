@@ -16,6 +16,7 @@ import { strings } from '@/strings';
 
 // Feature providers
 import { NotificationTimezoneSync } from '@/modules/notification-inbox/components/NotificationTimezoneSync';
+import { onboardingQueryKey } from '@/modules/onboarding/hooks';
 import { OnboardingGate } from '@/modules/onboarding/OnboardingGate';
 
 // Local providers and contracts
@@ -31,9 +32,18 @@ const SessionContext = createContext<SessionContextValue | null>(null);
 export function AppProviders({
   children,
   session,
+  initialOnboarding,
 }: AppProvidersProps) {
 
-  const [queryClient] = useState(createQueryClient);
+  const [queryClient] = useState(() => {
+
+    const client = createQueryClient();
+    if (session && initialOnboarding) {
+      client.setQueryData([...onboardingQueryKey, session.user.id], initialOnboarding);
+    }
+    return client;
+
+  });
   const [sessionState, setSession] = useState(session);
   const [container] = useState(() => new ClientServiceContainer());
   return (

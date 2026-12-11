@@ -1,9 +1,12 @@
 import 'server-only';
+import type { StatementSync } from 'node:sqlite';
 
 import { SessionRecordSchema, type SessionRecord } from './models/sessionRecord';
 import { getSessionDatabase } from './sessionDatabase';
 
 export class SessionStore {
+
+  private lookup?: StatementSync;
 
   constructor(private readonly demoMode: boolean) {}
 
@@ -13,11 +16,12 @@ export class SessionStore {
 
   read(key: string): SessionRecord | null {
 
-    const row = getSessionDatabase(this.demoMode).prepare(`
+    this.lookup ??= getSessionDatabase(this.demoMode).prepare(`
       SELECT expires_at AS expiresAt, payload
       FROM portal_sessions
       WHERE session_key = ? AND expires_at > ?
-    `).get(key, Date.now());
+    `);
+    const row = this.lookup.get(key, Date.now());
     return row ? SessionRecordSchema.parse(row) : null;
 
   }

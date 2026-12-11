@@ -9,7 +9,6 @@ import {
   type DashboardModelSummary,
   type DashboardOverview,
   type FeatureRequest,
-  type FeatureRequestMutationInput,
   type User,
   type UserMutationInput,
 } from '@/models';
@@ -18,7 +17,6 @@ import type {
   DashboardModelMetaTransport,
   DashboardModelSummaryTransport,
   DashboardOverviewTransport,
-  FeatureRequestMutationTransport,
   FeatureRequestTransport,
   UserMutationTransport,
   UserTransport,
@@ -81,20 +79,6 @@ export function mapFeatureRequestTransportToDomain(
     deleted: transport.deleted,
     user: transport.user ? mapUserTransportToDomain(transport.user) : null,
   });
-
-}
-
-// **************************************
-// MARK: - MAP FEATURE REQUEST MUTATION TO TRANSPORT
-// **************************************
-
-export function mapFeatureRequestMutationToTransport(
-  input: FeatureRequestMutationInput,
-): FeatureRequestMutationTransport {
-
-  return {
-    message: input.message,
-  };
 
 }
 

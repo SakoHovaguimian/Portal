@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import './globals.css';
 
-import { ThemeScript } from '@/components/ui';
+import { ThemeScript } from '@/components/ui/theme/ThemeScript';
 import { getProjectRouting } from '@/config/getProjectRouting';
 import { projectConfiguration } from '@/config/projectConfiguration';
 import type { ChildrenProps } from '@/models/childrenProps';
@@ -24,7 +25,7 @@ export default async function RootLayout({
   children,
 }: ChildrenProps) {
 
-  const runtime = await getEffectiveRuntime();
+  const [runtime, requestHeaders] = await Promise.all([getEffectiveRuntime(), headers()]);
   return (
     <html
       className={themeFontVariables}
@@ -35,7 +36,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-primary text-primary antialiased">
-        <ThemeScript />
+        <ThemeScript nonce={requestHeaders.get('x-nonce') ?? undefined} />
         <RuntimeProvider config={runtime} routing={getProjectRouting()}>
           <AnalyticsProvider />
           {children}

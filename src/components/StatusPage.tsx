@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
-import { PageHeader, UiIcon } from '@/components/ui';
+import { PageHeader } from '@/components/ui/components/PageHeader';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 
 import { ProjectBrand } from './ProjectBrand';
 import type { StatusPageProps } from './models/statusPageProps';

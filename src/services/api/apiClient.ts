@@ -47,6 +47,7 @@ export class ApiClient {
     request: Request,
     path: string,
     accessToken: string,
+    replayableBody?: ArrayBuffer,
   ): Promise<Response> {
 
     if (
@@ -59,9 +60,12 @@ export class ApiClient {
       'app-version': environment.appVersion,
       accept: 'application/json',
     });
-    const authorizationHeader = 'authorization';
-    const authorization = `Bearer ${accessToken}`;
-    if (accessToken) { headers.set(authorizationHeader, authorization); }
+    if (accessToken) {
+
+      const authorization = `Bearer ${accessToken}`;
+      headers.set('authorization', authorization);
+
+    }
     for (const name of ['content-type', 'idempotency-key']) {
 
       const value = request.headers.get(name);
@@ -76,7 +80,7 @@ export class ApiClient {
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30000)]),
       body: ['GET', 'HEAD'].includes(request.method)
         ? undefined
-        : await request.arrayBuffer(),
+        : replayableBody ?? await request.arrayBuffer(),
     });
     const responseHeaders = new Headers({ 'cache-control': 'no-store' });
     for (const name of ['content-type', 'content-disposition', 'retry-after']) {

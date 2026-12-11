@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { Page, PageHeader } from '@/components/ui';
+import { Page } from '@/components/ui/components/Page';
+import { PageHeader } from '@/components/ui/components/PageHeader';
 import { portalModules } from '@/config/portalModules';
 import { portalIntegrationStrings as copy } from '@/strings';
 

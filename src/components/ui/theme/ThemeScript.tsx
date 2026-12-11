@@ -1,15 +1,11 @@
-import {
-  getDefaultThemeCss,
-  getThemeBootstrapScript,
-} from '@/themes/themeBootstrap';
+import type { ComponentProps } from 'react';
 
-export function ThemeScript() {
+import { getThemeBootstrapScript } from '@/themes/themeBootstrap';
+
+export function ThemeScript({ nonce }: Pick<ComponentProps<'script'>, 'nonce'>) {
 
   return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: getDefaultThemeCss() }} />
-      <script dangerouslySetInnerHTML={{ __html: getThemeBootstrapScript() }} />
-    </>
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeBootstrapScript() }} />
   );
 
 }

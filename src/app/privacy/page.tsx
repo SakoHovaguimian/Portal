@@ -3,7 +3,11 @@ import Link from 'next/link';
 import { connection } from 'next/server';
 
 import { ProjectBrand } from '@/components/ProjectBrand';
-import { Button, Page, PageHeader, SectionStack, SplitSection, UiIcon } from '@/components/ui';
+import { Button } from '@/components/ui/components/Button';
+import { Page } from '@/components/ui/components/Page';
+import { PageHeader } from '@/components/ui/components/PageHeader';
+import { SectionStack, SplitSection } from '@/components/ui/components/SplitSection';
+import { UiIcon } from '@/components/ui/components/UiIcon';
 import { environment } from '@/config/environment';
 import { CookieConsentControls } from '@/services/privacy/components/CookieConsentControls';
 import { strings } from '@/strings';

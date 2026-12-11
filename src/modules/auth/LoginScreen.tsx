@@ -36,7 +36,7 @@ export function LoginScreen({ redirectTo }: AuthRedirectProps) {
     demoMode ? strings.ui.loginScreen.sakoExampleComData : '',
   );
   const [password, setPassword] = useState(
-    demoMode ? strings.ui.loginScreen.password123Data : '',
+    demoMode ? demoCopy.seedPasswordData : '',
   );
   const {
     formRef,

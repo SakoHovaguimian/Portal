@@ -1,8 +1,8 @@
 import 'server-only';
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
 
 import { projectConfiguration } from '@/config/projectConfiguration';
-import { strings } from '@/strings';
 
 import { featureRequests } from './demoFixtures';
 import { createDemoUsers } from './demoPresets';
@@ -13,14 +13,17 @@ import {
 import type { DemoPasswordRecord } from './models/demoPasswordRecord';
 import type { DemoState } from './models/demoState';
 
+const derivePassword = promisify<string, string, number, Buffer>(scrypt);
+
 // **************************************
 // MARK: - CREATE DEMO PASSWORD RECORD
 // **************************************
 
-export function passwordRecord(password: string): DemoPasswordRecord {
+export async function passwordRecord(password: string): Promise<DemoPasswordRecord> {
 
   const salt = randomBytes(16).toString('hex');
-  return { salt, hash: scryptSync(password, salt, 32).toString('hex') };
+  const hash = await derivePassword(password, salt, 32);
+  return { salt, hash: hash.toString('hex') };
 
 }
 
@@ -28,17 +31,18 @@ export function passwordRecord(password: string): DemoPasswordRecord {
 // MARK: - VERIFY DEMO PASSWORD
 // **************************************
 
-export function passwordMatches(
+export async function passwordMatches(
   password: string,
   record: DemoPasswordRecord,
 ) {
 
   return timingSafeEqual(
     Buffer.from(record.hash, 'hex'),
-    scryptSync(password, record.salt, 32),
+    await derivePassword(password, record.salt, 32),
   );
 
 }
+
 const globalDemo = globalThis as typeof globalThis & {
   portalDemoState?: DemoState;
 };
@@ -56,12 +60,8 @@ export function getDemoState(): DemoState {
       generation: crypto.randomUUID(),
       users,
       featureRequests: projectConfiguration.starterData === 'empty' ? [] : structuredClone(featureRequests),
-      credentials: new Map(
-        users.map((user) => [
-          user.external_id,
-          passwordRecord(strings.ui.demoState.password123Data),
-        ]),
-      ),
+      // Only seeded accounts may initialize a password on first use.
+      credentials: new Map(users.map((user) => [user.external_id, 'preset' as const])),
       refreshTokens: new Map(),
     };
 

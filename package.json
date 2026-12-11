@@ -2,6 +2,13 @@
   "name": "portal-web",
   "version": "1.0.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css",
+    "./src/app/**",
+    "./src/config/**",
+    "./src/modules/**",
+    "./src/services/**"
+  ],
   "engines": {
     "node": ">=22.13.0 <23"
   },

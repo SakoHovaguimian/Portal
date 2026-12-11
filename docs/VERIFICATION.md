@@ -1,5 +1,88 @@
 # Migration verification
 
+## Signed-In Rendering And Dashboard Stability — December 11, 2026
+
+Repeated the preceding build’s measurements on a local production demo with Chrome 159. These medians cover three cold visits per row and build. The 390 × 844 phone viewport used 150 ms latency, 1.6 Mbps down and 750 Kbps up. Combined runs also used 4× CPU slowdown.
+
+| Page       | Direct Throttling | CLS Before → After |  LCP Before → After | LCP Delta |
+| ---------- | ----------------- | -----------------: | ------------------: | --------: |
+| Dashboard  | CPU And Network   |      0.664 → 0.000 | 3,288 ms → 1,544 ms |    −53.0% |
+| Dashboard  | Network Only      |      0.664 → 0.000 | 3,108 ms → 1,512 ms |    −51.4% |
+| Chat       | CPU And Network   |      0.000 → 0.000 | 3,480 ms → 1,516 ms |    −56.4% |
+| Appearance | CPU And Network   |      0.000 → 0.000 | 3,680 ms → 1,608 ms |    −56.3% |
+
+All six Dashboard runs recorded zero unexpected layout shifts. The same introductory text was the largest painted element before and after. The last Dashboard data response arrived at 3,430 ms under combined limits, previously 3,439 ms. With network limits alone it went from 3,270 to 3,337 ms. The page reserves space while these requests finish.
+
+All 12 updated loads received signed-in content in the initial HTML with no browser onboarding request. Each previously required one. All 12 session keep-alives finished. Appearance now starts loading its preview fonts earlier. Its window load event moved from 3,146 to 4,302 ms, while the last font arrived at 3,573 ms, previously 4,850 ms. The median longest task fell from 259 to 97 ms. Compared computed styles across nine previews in both modes after trimming the inline variables. The sampled styles matched.
+
+Repeated 18 Lighthouse 13.7 performance audits with the same simulated settings as the baseline below. All completed without a timeout, compared with 18 warnings before the keep-alive fix. The earlier signed-in scores were provisional. The only HTTP error was the existing missing favicon.
+
+| Page       | Desktop | Mobile | Mobile LCP | Mobile TBT | Mobile CLS |
+| ---------- | ------: | -----: | ---------: | ---------: | ---------: |
+| Dashboard  |      99 |    100 |     904 ms |      30 ms |      0.000 |
+| Chat       |      99 |    100 |     904 ms |      33 ms |      0.000 |
+| Appearance |     100 |    100 |   1,053 ms |      12 ms |      0.000 |
+
+Checked the initial headings and browser requests on 11 signed-in routes. An incomplete demo account could access recovery routes and resume Preferences after a reload. Dashboard and Experience redirected to setup, and the Dashboard API returned 403. Completing setup restored the requested Dashboard model and search, and the API returned 200. Checked empty, delayed, failed and populated data, row density and model switching. A follow-up fix to Retry restored the column labels alongside the rows. Three additional Dashboard visits after that fix had zero CLS, no browser onboarding requests and a median LCP of 1,508 ms under combined limits.
+
+`npm run check`, `DEMO_MODE=true npm run build` and `git diff --check` passed. The second formatting pass was stable. The build retained the existing experimental SQLite warning. These measurements cover the local demo. Real-user vitals, production infrastructure and live authentication were outside this verification.
+
+## Browser Performance — December 11, 2026
+
+Ran 42 Lighthouse 13.7 performance audits against the optimized local production demo in headless Chrome 159. Each cell is the median of three separate cold runs. Desktop used 1350 × 940, 40 ms RTT and 10,240 Kbps. Mobile used 412 × 823, 4× CPU slowdown, 150 ms RTT and 1,638 Kbps. [Lighthouse simulated these conditions](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md). The scores compare device profiles on the same build.
+
+| Page       | Desktop | Mobile | Mobile LCP | Mobile TBT | Mobile CLS |
+| ---------- | ------: | -----: | ---------: | ---------: | ---------: |
+| Home       |     100 |    100 |     1.20 s |       8 ms |      0.000 |
+| Login      |     100 |    100 |     1.35 s |       8 ms |      0.000 |
+| Privacy    |     100 |    100 |     1.21 s |       5 ms |      0.000 |
+| Blog       |     100 |    100 |     1.20 s |       5 ms |      0.000 |
+| Dashboard  |      99 |     80 |     4.51 s |     112 ms |      0.112 |
+| Chat       |      99 |     84 |     4.52 s |      63 ms |      0.000 |
+| Appearance |      98 |     77 |     5.86 s |     139 ms |      0.000 |
+
+All 18 signed-in audits reached the requested page with a populated demo account and reported a load-time warning. The session keep-alive received HTTP 200, but Chrome still marked the request as unfinished at the 11-second collection limit. A separate pilot with the default 45-second limit also timed out. Treat these signed-in scores as provisional. The public audits completed without warnings. The only HTTP error in the 42 reports was a missing `/favicon.ico`.
+
+The Registered Models panel moved during Dashboard loading in two of three mobile runs. Appearance requested seven fonts totaling 265,599 bytes, including its previews. Login requested one font totaling 40,718 bytes. Lighthouse TBT measures blocking during load. Interaction timings require separate browser input.
+
+### Applied CPU And Network Limits
+
+Recorded 33 separate cold navigations in Chrome with a 390 × 844 touch viewport and 2× pixel density. Applied a 4× CPU slowdown and network limits of 150 ms latency, 1.6 Mbps down and 750 Kbps up. Each result is the median of three runs with the same configuration. The last column compares both limits with the unthrottled phone viewport.
+
+| Page      | Normal LCP | CPU Only | Network Only | Both Limits | LCP Change |
+| --------- | ---------: | -------: | -----------: | ----------: | ---------: |
+| Login     |      64 ms |   108 ms |     1,512 ms |    1,544 ms |  +1,480 ms |
+| Dashboard |     144 ms |   440 ms |     3,108 ms |    3,288 ms |  +3,144 ms |
+
+With both limits applied, median LCP was 1,604 ms for Home, 3,480 ms for Chat and 3,680 ms for Appearance. On all three signed-in pages the first paint showed the loading label around 1.5 s. The browser started the onboarding request 3.0–3.2 s into navigation. Main content appeared after that request completed.
+
+Dashboard CLS with both limits ranged from 0.112 to 0.664 with a median of 0.664. Across all six network-limited runs the Registered Models panel moved down 146–202 px when the summary arrived. It moved back up 56 px in four of those runs. The largest shifts also involved Sample Analytics in the demo. The remaining four directly measured pages recorded zero load-time CLS.
+
+### Interaction Profiles
+
+Measured 42 taps across 12 visits with both limits enabled. Recorded a DevTools trace for the first of three visits to each page. Median interaction latency per visit was 64 ms on Login, 88 ms on Dashboard, 80 ms on Chat and 232 ms on Appearance. The actions covered password visibility, mobile navigation, mode toggles and theme selection. Selecting Carbon took 296 ms with tracing and 232 and 224 ms without it. The traced Carbon interval included 193 ms of style recalculation and 101 ms of layout, including work after the first paint.
+
+These are [lab measurements](https://web.dev/articles/lab-and-field-data-differences) on one machine with loopback HTTP/1.1, a simulated phone and local demo services. Field Core Web Vitals, physical phones, deployment infrastructure and live integrations remain unmeasured.
+
+## Performance And Security — December 11, 2026
+
+Compared `fb1d0cf` with the updated production demo on the same machine using Node 22.21.1. Estimated cold loads count the HTML, unique initial modern scripts and script preloads, linked CSS, and explicitly preloaded WOFF2 files. Each text asset was gzipped individually at level 6. Fonts use their file sizes. Counts exclude images, subsequent requests, prefetches and protocol overhead.
+
+| Route                  | Before (bytes) | After (bytes) |  Delta | Gzipped JS Before → After (bytes) |
+| ---------------------- | -------------: | ------------: | -----: | --------------------------------: |
+| `/login`               |        772,514 |       438,572 | −43.2% |                 574,129 → 331,621 |
+| `/privacy`             |        766,740 |       344,584 | −55.1% |                 570,884 → 247,201 |
+| `/blog`                |        774,859 |       439,167 | −43.3% |                 575,227 → 334,700 |
+| `/dashboard`           |        838,313 |       496,815 | −40.7% |                 643,193 → 399,615 |
+| `/chat`                |        848,140 |       516,052 | −39.2% |                 653,003 → 418,712 |
+| `/settings/appearance` |        839,009 |       513,298 | −38.8% |                 643,839 → 416,015 |
+
+- Moving theme definitions into cacheable CSS reduced uncompressed login HTML from 843,010 to 34,722 bytes. Gzipped login CSS grew from 46,303 to 59,606 bytes. Login loaded 18 initial JS files instead of 9 and preloaded one font instead of three.
+- After five warmups per URL, the median time to read a complete response over 50 sequential localhost requests went from 13.17 to 4.93 ms for Login, 12.83 to 4.36 ms for Dashboard and 0.98 to 1.13 ms for the session API. Browser rendering and field Core Web Vitals were outside this measurement.
+- Checked all 960 token names in each of the 18 theme and mode combinations. Exercised sign-in, protected redirects, logout, mobile theme persistence and keyboard focus, chat, feature request creation, public journal pages and the component catalog in the local demo. No browser console errors or warnings appeared.
+- Confirmed per-response script nonces, private redirects, session revocation, onboarding restrictions, cross-origin rejection, the 64 KiB account input limit, upload permissions and image signature validation. Verified attachment content, the response sandbox and demo reset. Live backend, Firebase, push, Socket.IO, analytics and deployment ingress were outside this verification.
+- `npm run check`, `DEMO_MODE=true npm run build` and `git diff --check` passed. The second formatting pass left the edited source unchanged. Full and production-only npm audits reported zero findings. The build retained the existing experimental SQLite warning.
+
 ## Portal Page Layout Overhaul — November 27, 2026
 
 - Reviewed the public landing, authentication, privacy, journal, workspace, administration, onboarding, Developer Settings, and Experience layouts in local demo Chromium. The route review used 1440px desktop and 390px phone viewports, with additional 320px checks for narrow controls. The public demo action opened the sign-in presets and the selected preset reached Dashboard.

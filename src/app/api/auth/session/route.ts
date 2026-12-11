@@ -4,6 +4,7 @@ import {
   NotFoundError,
   OwnershipError,
 } from '@/errors/domainErrors';
+import { readAccountInput } from '@/services/api/readRequestBody';
 import { errorResponse, trustedMutation } from '@/services/api/routeSafety';
 import { getProfileSession } from '@/services/auth/profileSession';
 import { createDemoIdentitySession } from '@/services/demo/demoIdentity';
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
   try {
 
     if (!trustedMutation(request)) { throw new OwnershipError(strings.errors.untrusted); }
-    const input = SessionActionInputSchema.parse(await request.json());
+    const input = SessionActionInputSchema.parse(await readAccountInput(request));
     const runtime = await getEffectiveRuntime();
     const container = await getContainer(runtime.demoMode);
     let session;

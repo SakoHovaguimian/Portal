@@ -29,8 +29,8 @@ Cupertino and Carbon use the optional typed `controls` extension for slider and 
 ```text
 src/themes/presets/*.ts + src/themes/models/*
   → compileTheme(themeObject, mode)
-  → ThemeScript / ThemePreferenceProvider
-  → --portal-* runtime values
+  → src/themes/themePlugin.mts at CSS build time
+  → --portal-* values selected by data-theme and data-theme-id
   → src/app/theme.css semantic/Tailwind registrations
   → shared controls, shells, feature pages, and public pages
 ```
@@ -92,11 +92,13 @@ const previewTheme = {
 const previewStyle = themeVariablesToStyle(compileTheme(previewTheme, 'light'));
 ```
 
-Use `getThemePreviewStyle(id, mode)` for registered previews. These helpers repeat the semantic aliases inside the preview scope, so a preview's background, border, type, and shadow resolve against its own values. Never set a few color variables on a child and assume already resolved inherited aliases will retint.
+Use `getThemePreviewStyle(id, mode)` for registered previews. These helpers repeat the semantic aliases inside the preview scope, so a preview's background, border, type, and shadow resolve against its own values. The optional third argument lists the roles needed by a small preview. The compiler includes their nested variable references automatically. Keep [previewRoles](../src/modules/settings/components/ThemePreview.tsx) in sync with the specimen styles in [ThemeStudio.module.css](../src/modules/settings/components/ThemeStudio.module.css) to avoid embedding the entire theme in each server-rendered choice.
 
 ## Persistence and startup
 
-Appearance stays in the existing `semantic-web-theme` storage key as `{themeId, mode}`. The bootstrap validates saved IDs and modes before content renders; the server fallback and provider use the same compiler. Invalid data falls back to Portal. Storage write failures leave the applied preference unchanged and produce the existing inline save error.
+Appearance stays in the existing `semantic-web-theme` storage key as `{themeId, mode}`. The root layout sets the project default attributes for the server-rendered page. Before first paint, the nonce-bearing ThemeScript validates stored IDs and modes and restores the attributes, dark class and motion preference. Invalid data falls back to the configured project default. The provider updates the same attributes on saved changes and cross-tab events. Storage write failures leave the applied preference unchanged and produce the existing inline save error.
+
+The [Tailwind plugin](../src/themes/themePlugin.mts) runs the existing compiler for every preset and mode. The first light preset supplies the common declarations. Mode and preset rules contain the differences. Next serves these rules in the versioned global stylesheet so a theme change needs no network request or inline property loop. Scoped preview cards still use the same compiler directly. The default Portal heading and body share the IBM Plex Sans variable font. Monospace and alternate families load when used.
 
 The shell's toggle icon follows the document mode at first paint. The appearance picker reserves its layout while the provider restores the saved preference before showing the selected theme and mode.
 

@@ -33,6 +33,6 @@ export function validateChatAttachment(input: ChatAttachmentInput): Uint8Array {
   if (!valid) {
     throw new ValidationError(copy.validation.attachment);
   }
-  return new Uint8Array(bytes);
+  return bytes;
 
 }

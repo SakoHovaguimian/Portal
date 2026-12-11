@@ -21,7 +21,9 @@ export async function getProfileSession(
   const transport = container.demoMode
     ? getDemoState().users.find((user) => user.external_id === auth.externalId)
     : await container.apiClient.request<UserProfileTransport>('/users/profile', auth.idToken);
-  if (!transport || transport.deleted || transport.disabled) { throw new AuthError(); }
+  if (!transport || transport.deleted || transport.disabled || transport.external_id !== auth.externalId) {
+    throw new AuthError();
+  }
   const user = mapUserTransportToDomain(transport);
   return {
     id: user.id,
